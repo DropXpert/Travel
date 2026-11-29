@@ -11,13 +11,13 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--spacing-touch);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.shareStatus { flex-basis: 100%; color: var(--color-teal-dark); font-size: var(--text-label); font-weight: 650; text-align: end; }
+.shareStatus { flex-basis: 100%; color: var(--color-accent); font-size: var(--text-label); font-weight: 650; text-align: end; }
 .shareStatus:empty { position: absolute; }
 .shareField { display: grid; gap: .35rem; margin-block: .65rem 1rem; font-weight: 700; }
 .shareField input {
@@ -61,7 +61,7 @@
   font-weight: 700;
 }
 .identity { display: grid; align-content: center; gap: .6rem; min-width: 0; padding: clamp(.95rem, 3.1vw, 2rem); }
-.eyebrow { color: var(--color-teal-dark); font-size: var(--text-label); font-weight: 720; }
+.eyebrow { color: var(--color-accent); font-size: var(--text-label); font-weight: 720; }
 .identity h1 {
   color: var(--color-ink);
   font: 800 var(--text-page-title)/1.2 var(--font-display);
@@ -70,7 +70,7 @@
 }
 .meta, .tags { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
 .meta li { display: flex; align-items: center; gap: .32rem; color: var(--color-ink-muted); font-size: var(--text-label); font-weight: 675; }
-.meta svg { flex: none; color: var(--color-teal-dark); }
+.meta svg { flex: none; color: var(--color-accent); }
 .intro { max-width: 44ch; color: var(--color-ink-muted); }
 
 .content { display: grid; gap: clamp(1.35rem, 3vw, 2.25rem); padding-block-start: clamp(1.35rem, 3vw, 2.25rem); }
@@ -101,7 +101,7 @@
   background: var(--color-teal-soft);
 }
 .content .join h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: var(--text-section); }
-.join h2 svg { flex: none; color: var(--color-teal-dark); }
+.join h2 svg { flex: none; color: var(--color-accent); }
 .join .tags li { background: var(--color-surface); color: var(--color-ink); }
 .joinAction { display: none; }
 .joinButton { width: 100%; max-width: 38rem; }
@@ -125,10 +125,10 @@
   height: 2.75rem;
   border-radius: var(--radius-control);
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
 }
 .guidelines ul { display: grid; gap: .42rem; padding-inline-start: 1.25rem; list-style: disc; }
-.guidelines li::marker { color: var(--color-teal-dark); }
+.guidelines li::marker { color: var(--color-accent); }
 .guidelines .textLink { margin-block-start: .35rem; }
 .missing { display: grid; justify-items: start; gap: .65rem; padding-block: var(--space-section); }
 .missing p { color: var(--color-ink-muted); }

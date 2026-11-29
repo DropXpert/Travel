@@ -18,17 +18,15 @@
   font-weight: 650;
 }
 
-.toolButton[aria-pressed="true"] { color: var(--color-teal-dark); }
+.toolButton[aria-pressed="true"] { color: var(--color-accent); }
 .toolButton > span { display: none; }
 .back { justify-self: start; }
 .toolbarActions { display: flex; justify-self: end; gap: .125rem; }
 
-.mobileBrand {
-  --brand-width: clamp(6.5rem, 33vw, 9.5rem);
-}
+.mobileBrand { justify-self: center; }
 
 .toolbarStatus {
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 630;
 }
@@ -61,7 +59,7 @@
   font-size: var(--text-label);
   line-height: 1.25rem;
 }
-.kicker span:first-child { color: var(--color-teal-dark); }
+.kicker span:first-child { color: var(--color-accent); }
 .kicker span + span {
   padding-left: .55rem;
   border-left: 1px solid var(--color-control-border);
@@ -78,7 +76,7 @@
 .location {
   @apply flex items-center;
   gap: .4rem;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-weight: 680;
 }
 .location svg { flex: none; }
@@ -100,7 +98,7 @@
   font-size: var(--text-meta);
   line-height: 1.25rem;
 }
-.facts dt svg { color: var(--color-teal-dark); flex: none; }
+.facts dt svg { color: var(--color-accent); flex: none; }
 .facts dd { margin: .15rem 0 0 1.4rem; font-size: var(--text-label); font-weight: 710; line-height: 1.35; }
 
 .welcomeLine {
@@ -110,7 +108,7 @@
   color: var(--color-ink-muted);
   font-size: var(--text-label);
 }
-.welcomeLine svg { flex: none; color: var(--color-teal-dark); }
+.welcomeLine svg { flex: none; color: var(--color-accent); }
 
 .section { padding-block: 1.4rem; border-top: 1px solid var(--color-divider); }
 .section h2, .safety h2, .joinPanel h2 {
@@ -140,7 +138,7 @@
 .hostText .hostMeta { margin-top: .1rem; font-size: var(--text-label); }
 .hostProfileLink {
   @apply inline-flex min-h-touch items-center;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: .15em;
 }
@@ -156,7 +154,7 @@
   padding: .18rem .55rem;
   border-radius: .55rem;
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-meta);
   font-weight: 720;
   line-height: 1.35rem;
@@ -171,12 +169,12 @@
   border-radius: var(--radius-control);
   background: var(--color-surface-soft);
 }
-.itineraryEmpty svg { flex: none; color: var(--color-teal-dark); }
+.itineraryEmpty svg { flex: none; color: var(--color-accent); }
 
 .eligibility { display: grid; gap: .6rem; margin-bottom: .5rem; }
 .eligibility > p:first-child, .panelAvailability {
   @apply flex items-center gap-2;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-weight: 700;
 }
 .eligibility ul { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -203,7 +201,7 @@
   background: var(--color-teal-soft);
 }
 .safety h2 { @apply flex items-center gap-2; }
-.safety h2 svg { color: var(--color-teal-dark); flex: none; }
+.safety h2 svg { color: var(--color-accent); flex: none; }
 .safety ul { display: grid; gap: .35rem; padding-left: 1rem; list-style-type: disc; }
 
 .joinPanel { display: none; }
@@ -225,7 +223,7 @@
 }
 
 .mobileAction p { color: var(--color-ink-muted); font-size: var(--text-meta); line-height: 1.25; }
-.mobileAction p + p { margin-top: .2rem; color: var(--color-teal-dark); font-weight: 700; }
+.mobileAction p + p { margin-top: .2rem; color: var(--color-accent); font-weight: 700; }
 .mobileAction strong { font-size: 1.4rem; }
 .mobileAction > div { flex: 1 1 7rem; min-width: 0; }
 
@@ -272,7 +270,7 @@
   height: 3rem;
   border-radius: var(--radius-control);
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
 }
 .confirmation h3 { font: 800 var(--text-card-title)/1.25 var(--font-display); letter-spacing: -.04em; }
 .confirmation h3:focus { outline: none; }
@@ -337,5 +335,5 @@
 }
 
 @media (hover: hover) {
-  .toolbar .toolButton:hover { background: var(--color-teal-soft); color: var(--color-teal-dark); }
+  .toolbar .toolButton:hover { background: var(--color-teal-soft); color: var(--color-accent); }
 }

@@ -41,7 +41,7 @@ export function AuthEntry({ mode, returnTo }: { mode: AuthMode; returnTo: string
             <li>Find trips, request to join or share your own plan.</li>
           </ol>
           <p className={styles.demoNote}>Share Yarana does not verify identities. Get to know travellers before accepting requests.</p>
-          <Link href="/verification" className={site.verificationLink}>Travel safety guidance</Link>
+          <Link href="/verification" className={styles.textLink}>Travel safety guidance</Link>
           <Link href={onboardingHref(returnTo)} className={site.buttonPrimary + " " + styles.fullButton}>Try travel preferences</Link>
           <p className={styles.demoNote}>You can explore the local walkthrough without creating an account.</p>
           <button type="button" className={site.buttonOutline + " " + styles.fullButton} onClick={() => changeStep(false)}>Back to sign-in</button>
@@ -49,16 +49,16 @@ export function AuthEntry({ mode, returnTo }: { mode: AuthMode; returnTo: string
       ) : (
         <>
           <div className={styles.intro}>
-            <h1 id="auth-title">{mode === "signup" ? "Good trips start here" : "Welcome back, explorer"}<span>.</span></h1>
-            <p>Continue with your Google account. It&apos;s free.</p>
+            <h1 id="auth-title">{mode === "signup" ? "Join Share Yarana" : "Welcome back"}<span>.</span></h1>
+            <p>{mode === "signup" ? "Find travel companions, join trips or share a plan of your own. It’s free." : "Pick up where you left off."}</p>
           </div>
-          <p className={styles.demoNote} id="auth-demo-note">Frontend walkthrough only. No account is created, and no sign-in takes place.</p>
           <div className={styles.methods} role="group" aria-label="Sign-in methods" aria-describedby="auth-demo-note">
             <button ref={googleButton} type="button" className={styles.methodButton + " " + styles.googleButton} onClick={() => changeStep(true)}>
               <Image src="/brand/google-g.png" width={200} height={204} alt="" unoptimized />
               <span>Continue with Google</span>
             </button>
           </div>
+          <p className={styles.demoNote} id="auth-demo-note">This is a demo. Google sign-in isn’t connected here.</p>
         </>
       )}
     </section>

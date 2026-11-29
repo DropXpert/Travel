@@ -2,14 +2,14 @@ html:has(.masthead) { scrollbar-gutter: stable; }
 
 .masthead {
   padding-block: var(--space-section) .7rem;
-  background: var(--color-surface-soft);
+  background: linear-gradient(115deg, var(--color-surface-soft), var(--color-canvas));
   border-bottom: 1px solid var(--color-divider);
 }
 
 .intro { display: grid; gap: 1.25rem; }
 
 .eyebrow, .cardCategory {
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 740;
 }
@@ -21,7 +21,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.intro h1 span { color: var(--color-teal-dark); }
+.intro h1 span { color: var(--color-accent); }
 .subtitle { max-width: 42ch; color: var(--color-ink-muted); }
 
 .controls {
@@ -107,9 +107,9 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   white-space: nowrap;
 }
 .categories button[aria-pressed="true"] {
-  background: var(--color-teal-dark);
-  border-color: var(--color-teal-dark);
-  color: white;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .results { padding-block: .85rem var(--space-section); }
@@ -130,7 +130,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   display: inline-flex;
   align-items: center;
   min-height: var(--spacing-touch);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 700;
   text-decoration: underline;
@@ -183,7 +183,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
 .location svg, .cardGroups svg, .cardFooter svg, .previewMeta svg { flex: none; }
 .cardDescription { margin-block: .75rem; }
 .cardGroups { font-weight: 620; }
-.cardGroups svg { color: var(--color-teal-dark); }
+.cardGroups svg { color: var(--color-accent); }
 
 .activities { display: flex; flex-wrap: wrap; gap: .35rem; }
 .card .activities { margin-block: .55rem 1rem; }
@@ -214,13 +214,13 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   padding: .35rem .65rem;
   border-radius: .65rem;
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 740;
 }
 .detailsLink { padding-inline: .3rem; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .detailsLink::after { position: absolute; inset: 0; content: ""; border-radius: var(--radius-card); }
-.card:has(.detailsLink:focus-visible) { outline: 2px solid var(--color-teal-dark); outline-offset: 3px; }
+.card:has(.detailsLink:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .previewButton { position: relative; z-index: 1; }
 
 .empty {
@@ -238,7 +238,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
 
 .preview { scroll-padding-block: 1rem; }
 .preview .previewMeta { align-items: flex-start; margin-block: -.15rem .7rem; }
-.previewMeta svg { margin-block-start: .23rem; color: var(--color-teal-dark); }
+.previewMeta svg { margin-block-start: .23rem; color: var(--color-accent); }
 .previewPhoto { aspect-ratio: 16 / 8; margin-block-end: .85rem; border-radius: var(--radius-control); }
 
 .participation, .joinStep, .done {
@@ -261,7 +261,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   border-block-start: 1px solid var(--color-divider);
 }
 .previewSection h3 { display: flex; align-items: center; gap: .45rem; margin-block-end: .55rem; }
-.previewSection h3 svg { flex: none; color: var(--color-teal-dark); }
+.previewSection h3 svg { flex: none; color: var(--color-accent); }
 .relatedTrips { display: grid; gap: .4rem; }
 .relatedTrips a {
   display: flex;
@@ -272,7 +272,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   border: 1px solid var(--color-divider);
   border-radius: .65rem;
   background: var(--color-surface);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
 }
 .relatedTrips svg { flex: none; }
@@ -296,7 +296,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
 .fieldHint { color: var(--color-ink-muted); font-size: var(--text-label); }
 .joinForm .joinButton { margin-block-start: .4rem; }
 .done { justify-items: start; border-radius: var(--radius-control); padding: 1rem; background: var(--color-teal-soft); }
-.doneIcon { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: var(--color-teal-dark); color: white; }
+.doneIcon { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); }
 .done form { margin-block-start: .25rem; }
 
 @media (width >= 640px) {
@@ -329,7 +329,7 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   .card[data-lead] .cardBody { justify-content: center; padding: clamp(1rem, 2vw, 1.65rem); }
   .card[data-lead] h3 { font-size: var(--text-card-title); margin-block: .4rem; }
   .card[data-lead] .activities li, .card[data-lead] .previewButton { background: var(--color-surface); }
-  .card[data-lead] .cardFooter { margin-block-start: .1rem; border-color: #b7d4ca; }
+  .card[data-lead] .cardFooter { margin-block-start: .1rem; }
 }
 
 @media (width >= 1264px) {

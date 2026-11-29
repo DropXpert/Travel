@@ -1,9 +1,8 @@
-import { MapPin } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import localFont from "next/font/local";
 import Link from "next/link";
-import { photos } from "@/data/trip-listings";
 import { safeAuthReturn } from "@/navigation/auth";
 import { SiteBrand } from "../_shared/brand";
 import site from "../_shared/site.module.css";
@@ -19,7 +18,7 @@ const googleSans = localFont({
 
 export const metadata: Metadata = {
   title: "Sign In and Sign Up",
-  description: "Explore Share Yarana’s Google sign-in walkthrough. No account is created or verified.",
+  description: "Explore the Google sign-in walkthrough for Share Yarana. No account is created or verified.",
 };
 
 export default async function SignInPage({ searchParams }: {
@@ -27,27 +26,27 @@ export default async function SignInPage({ searchParams }: {
 }) {
   const { mode, returnTo: requestedReturn } = await searchParams;
   const returnTo = safeAuthReturn(requestedReturn);
-  const photo = photos.hero;
+  const authMode = mode === "signup" ? "signup" : "login";
 
   return (
     <div className={styles.page + " " + googleSans.variable}>
       <a className={site.skipLink} href="#auth-main">Skip to content</a>
       <header className={styles.header}>
-        <SiteBrand href="/" />
-        <Link href={returnTo} className={styles.back}>Back to Share Yarana</Link>
+        <SiteBrand href="/" className={styles.brand} original />
+        <Link href={returnTo} className={styles.back}>
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Share Yarana
+        </Link>
       </header>
       <main id="auth-main" tabIndex={-1} className={styles.layout}>
-        <figure className={styles.photo}>
-          <Image fill src={photo.src} alt={photo.alt} preload
-            sizes="(min-width: 1200px) 570px, (min-width: 900px) 48vw, (min-width: 700px) 650px, calc(100vw - 32px)" />
-          <figcaption>
-            <a href={photo.source} target="_blank" rel="noreferrer">
-              <MapPin size={17} aria-hidden="true" />
-              <span>Dayara Bugyal, Uttarakhand <small>{photo.author} · {photo.license}</small></span>
-            </a>
-          </figcaption>
-        </figure>
-        <AuthEntry key={mode === "signup" ? "signup" : "login"} mode={mode === "signup" ? "signup" : "login"} returnTo={returnTo} />
+        <div className={styles.scenery} aria-hidden="true">
+          <Image fill src="/brand/moonlit-camp.webp" alt="" preload
+            sizes="(min-width: 1200px) 1152px, calc(100vw - 32px)" />
+        </div>
+        <div className={styles.story}>
+          <p className={styles.tagline}>Find your people.<br /><span>Share the adventure.</span></p>
+          <p className={styles.storyNote}>For solo plans, trips for two and family weekends.</p>
+        </div>
+        <AuthEntry key={authMode} mode={authMode} returnTo={returnTo} />
       </main>
     </div>
   );

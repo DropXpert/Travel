@@ -19,8 +19,8 @@
 .author span { color: var(--color-ink-muted); }
 .review, .location { padding: .85rem; border-radius: var(--radius-control); background: var(--color-surface-soft); margin-block: .65rem; }
 .location { background: var(--color-teal-soft); }
-.location a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-teal-dark); font-weight: 700; text-decoration: underline; }
+.location a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-accent); font-weight: 700; text-decoration: underline; }
 .empty { color: var(--color-ink-muted); padding-block: .6rem; }
-.status { color: var(--color-teal-dark); font-size: var(--text-label); overflow-wrap: anywhere; }
+.status { color: var(--color-accent); font-size: var(--text-label); overflow-wrap: anywhere; }
 @media (min-width: 640px) { .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .feed { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

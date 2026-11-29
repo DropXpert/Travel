@@ -55,7 +55,7 @@ export function SiteShell({ children, isHome = false, isExplore = false, isCommu
   );
 
   return (
-    <div className={[styles.site, isTrip && styles.tripSite, isCreate && styles.createSite, mobileAction && styles.siteWithAction].filter(Boolean).join(" ")} id="top">
+    <div className={[styles.site, isHome && styles.homeSite, isTrip && styles.tripSite, isCreate && styles.createSite, mobileAction && styles.siteWithAction].filter(Boolean).join(" ")} id="top">
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <header className={isTrip ? styles.header + " " + styles.desktopOnly : styles.header}>
         <div className={styles.container + " " + styles.headerInner}>
@@ -84,7 +84,7 @@ export function SiteShell({ children, isHome = false, isExplore = false, isCommu
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <DemoAccount />
+        {!isHome && <DemoAccount />}
         {children}
       </main>
 
@@ -108,6 +108,7 @@ export function SiteShell({ children, isHome = false, isExplore = false, isCommu
 
       <Dialog id="photo-credits" title="Photo credits">
         <p>Photographs from Wikimedia Commons, resized and displayed with responsive crops.</p>
+        {isHome && <p>The Himalayan lake hero is an illustration created for Share Yarana.</p>}
         <ul className={styles.credits}>
           {Object.values(photos).map(({ title, author, source, license, licenseUrl }) => (
             <li key={source}>

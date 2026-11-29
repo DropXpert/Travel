@@ -16,7 +16,7 @@
 .back, .discard, .progress a {
   @apply inline-flex min-h-touch items-center;
   gap: .4rem;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 680;
 }
@@ -27,7 +27,7 @@
   font: 800 var(--text-page-title)/1.2 var(--font-display);
   letter-spacing: -.025em;
 }
-.intro h1 span { color: var(--color-teal-dark); }
+.intro h1 span { color: var(--color-accent); }
 .intro p { color: var(--color-ink-muted); }
 
 .progress { margin-top: .7rem; }
@@ -111,18 +111,18 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
   cursor: pointer;
 }
 .groupChoices label:has(input:checked), .coverGrid label:has(input:checked) {
-  border-color: var(--color-teal-dark);
+  border-color: var(--color-accent);
   background: var(--color-teal-soft);
 }
 .groupChoices label:has(input:focus-visible), .coverGrid label:has(input:focus-visible) {
-  outline: 2px solid var(--color-teal-dark);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 .groupChoices input {
   flex: none;
   width: 1rem;
   height: 1rem;
-  accent-color: var(--color-teal-dark);
+  accent-color: var(--color-accent);
 }
 
 .groupChoices { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -171,7 +171,7 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
 .coverCredit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .65rem; margin-top: .35rem; font-size: var(--text-meta); color: var(--color-ink-muted); }
 .coverCredit a, .coverCredit button {
   @apply inline-flex min-h-touch items-center;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: .13em;
@@ -209,7 +209,7 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
   justify-items: center;
   gap: .45rem;
   height: 100%;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 680;
 }
@@ -245,7 +245,7 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
   font-size: var(--text-label);
   line-height: 1.35;
 }
-.previewLocation { color: var(--color-teal-dark); font-weight: 700; }
+.previewLocation { color: var(--color-accent); font-weight: 700; }
 .previewLocation svg, .previewFact svg { flex: none; }
 .previewHost { display: flex; align-items: center; gap: .55rem; margin-block: .15rem; }
 .previewHost p { display: grid; line-height: 1.35; font-size: var(--text-label); }
@@ -263,7 +263,7 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
   color: var(--color-ink-muted);
   font-size: var(--text-meta);
 }
-.previewAvailability > span { color: var(--color-teal-dark); font-weight: 700; }
+.previewAvailability > span { color: var(--color-accent); font-weight: 700; }
 .previewSection { display: grid; gap: .35rem; padding-top: .7rem; border-top: 1px solid var(--color-divider); }
 .previewSection h4 { font: 800 1.14rem/1.2 var(--font-display); }
 .previewSection p { white-space: pre-wrap; color: var(--color-ink-muted); }
@@ -274,7 +274,7 @@ fieldset > .fieldError { display: block; margin-top: .42rem; }
   min-height: var(--spacing-touch);
   padding-inline: .9rem;
   border-radius: var(--radius-control);
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-fill);
   color: white;
   font-size: var(--text-label);
   font-weight: 700;

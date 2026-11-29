@@ -1,9 +1,10 @@
 @reference "../globals.css";
 
 .masthead {
-  padding-block: 1.45rem .7rem;
+  padding-block: clamp(1.6rem, 4vw, 3.15rem) .75rem;
   border-bottom: 1px solid var(--color-divider);
-  background: var(--color-surface-soft);
+  background: linear-gradient(90deg, #101e1df5, #101e1db5 68%, #101e1d7a),
+    url("/travel/nandi-hills.webp") center 50% / cover, var(--color-surface-soft);
 }
 
 .intro { display: grid; gap: 1.15rem; }
@@ -11,7 +12,7 @@
   font: 800 var(--text-page-title)/1.2 var(--font-display);
   letter-spacing: -.025em;
 }
-.intro h1 span { color: var(--color-teal-dark); }
+.intro h1 span { color: var(--color-accent); }
 .intro p {
   margin-top: .35rem;
   color: var(--color-ink-muted);
@@ -37,8 +38,8 @@
   background: var(--color-surface);
 }
 
-.searchField > svg { color: var(--color-teal-dark); flex: none; }
-.searchField:focus-within { outline: 2px solid var(--color-teal-dark); outline-offset: 2px; }
+.searchField > svg { color: var(--color-accent); flex: none; }
+.searchField:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .searchField input {
   width: 100%;
   min-width: 0;
@@ -67,7 +68,7 @@
   padding: 0 .2rem;
   border-radius: 50%;
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-meta);
 }
 
@@ -97,9 +98,9 @@
 
 .categories button { flex: none; white-space: nowrap; }
 .categories button[aria-pressed="true"], .activeFilters button {
-  border-color: var(--color-teal-dark);
+  border-color: var(--color-accent);
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
 }
 .activeFilters button { overflow-wrap: anywhere; text-align: start; }
 .activeFilters button svg { flex: none; }
@@ -184,7 +185,7 @@
   margin-bottom: .15rem;
   border-radius: var(--radius-control);
   background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
 }
 
 .empty h3 { font: 800 var(--text-card-title)/1.25 var(--font-display); letter-spacing: -.03em; }
@@ -285,6 +286,6 @@ dialog.filterDialog[open] { display: flex; flex-direction: column; }
 @media (hover: hover) {
   .categories button:hover, .activeFilters button:hover, .searchField button:hover {
     background-color: var(--color-teal-soft);
-    color: var(--color-teal-dark);
+    color: var(--color-accent);
   }
 }

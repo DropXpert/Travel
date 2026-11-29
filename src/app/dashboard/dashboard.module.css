@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: .4rem;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 750;
 }
@@ -26,7 +26,7 @@
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.intro h1 span { color: var(--color-teal-dark); }
+.intro h1 span { color: var(--color-accent); }
 .intro > div > p:last-child { max-width: 44ch; color: var(--color-ink-muted); }
 
 .tabBar { border-block-end: 1px solid var(--color-divider); background: var(--color-surface); }
@@ -55,7 +55,7 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.tabs button[aria-selected="true"] { border-color: var(--color-teal-dark); background: var(--color-teal-soft); color: var(--color-teal-dark); }
+.tabs button[aria-selected="true"] { border-color: var(--color-accent); background: var(--color-teal-soft); color: var(--color-accent); }
 
 .panels { padding-block: var(--space-section); }
 .panels > section[hidden] { display: none; }
@@ -79,14 +79,14 @@
   min-height: var(--spacing-touch);
   border-radius: .5rem;
   padding-inline: .5rem;
-  color: var(--color-teal-dark);
+  color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .18em;
 }
 .discardLink { color: var(--color-danger); }
-.notice { color: var(--color-teal-dark); font-size: var(--text-label); font-weight: 650; }
+.notice { color: var(--color-accent); font-size: var(--text-label); font-weight: 650; }
 .notice:not(:empty) { margin-block-end: .65rem; }
 
 .draftCard, .planEmpty, .savedEmpty {
@@ -120,7 +120,7 @@
   font-size: var(--text-label);
   text-align: center;
 }
-.photoPlaceholder svg { color: var(--color-teal-dark); }
+.photoPlaceholder svg { color: var(--color-accent); }
 .draftTag {
   position: absolute;
   inset-block-start: .75rem;
@@ -148,10 +148,10 @@
 }
 .draftBody h3 { max-width: 22ch; }
 .draftBody > p { max-width: 52ch; color: var(--color-ink-muted); }
-.draftBody > p.draftStatus { color: var(--color-teal-dark); font-size: var(--text-label); font-weight: 730; }
+.draftBody > p.draftStatus { color: var(--color-accent); font-size: var(--text-label); font-weight: 730; }
 .facts { display: grid; gap: .35rem; }
 .facts li { display: flex; align-items: flex-start; gap: .4rem; color: var(--color-ink-muted); }
-.facts svg { flex: none; margin-block-start: .2rem; color: var(--color-teal-dark); }
+.facts svg { flex: none; margin-block-start: .2rem; color: var(--color-accent); }
 .draftBody > p.draftType { font-size: var(--text-label); font-weight: 670; }
 .draftActions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .55rem; margin-block-start: .35rem; }
 .planEmpty a { margin-block-start: .35rem; }
@@ -161,7 +161,7 @@
   min-height: var(--spacing-touch);
   padding: .6rem 1rem;
   border-radius: var(--radius-control);
-  background: var(--color-danger);
+  background: var(--color-danger-fill);
   color: white;
   font-size: var(--text-label);
   font-weight: 700;
@@ -173,18 +173,18 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-coral) 24%, white);
-  color: var(--color-ink);
+  background: #402b24;
+  color: #ffba9e;
 }
 .savedEmpty { background: #16463f; color: white; }
 .savedEmptyBody { order: 1; }
 .savedEmptyBody p { max-width: 44ch; color: #e0f0e9; }
-.savedIcon { width: 2.65rem; height: 2.65rem; border-radius: .75rem; color: #16463f; background: var(--color-teal-soft); }
+.savedIcon { width: 2.65rem; height: 2.65rem; border-radius: .75rem; color: var(--color-accent); background: var(--color-teal-soft); }
 .savedEmpty a { margin-block-start: .35rem; }
 .savedEmpty a:focus-visible { outline-color: white; }
 .savedGrid { align-items: stretch; }
-.removeSaved { color: var(--color-teal-dark); }
-.removeSaved:focus-visible { outline-color: var(--color-canvas); box-shadow: 0 0 0 3px var(--color-teal-dark); }
+.removeSaved { color: var(--color-accent); }
+.removeSaved:focus-visible { outline-color: var(--color-canvas); box-shadow: 0 0 0 3px var(--color-accent); }
 
 @media (width >= 640px) {
   .tabs { gap: .7rem; }
