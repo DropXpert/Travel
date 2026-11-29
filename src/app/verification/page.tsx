@@ -29,7 +29,7 @@ const safetyTips = [
 
 export default function VerificationPage() {
   return (
-    <SiteShell isVerification>
+    <SiteShell>
       <div className={site.container + " " + styles.page}>
         <header className={styles.intro}>
           <div>
@@ -41,7 +41,7 @@ export default function VerificationPage() {
             <span className={styles.shield}><Shield size={29} strokeWidth={1.7} aria-hidden="true" /></span>
             <div>
               <h2>Explore freely</h2>
-              <p>Anyone can browse trips. Use Google to sign in when live accounts are enabled. The browser demo stays open.</p>
+              <p>You can browse trips and communities without signing in.</p>
             </div>
           </div>
         </header>

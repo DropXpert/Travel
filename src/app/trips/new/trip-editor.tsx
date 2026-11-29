@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowUp, Eye, Plus, Shield, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, Eye, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
@@ -34,7 +34,7 @@ export function TripEditor({ covers, editId }: { covers: readonly DraftCover[]; 
   if (editId && (!ready || !published || published.cancelled || published.hostId !== state.account)) {
     return <div className={site.container + " " + site.demoPanel}>
       <h1>Edit trip</h1>
-      <p>{!ready ? "Loading trip..." : !published ? "This trip is unavailable in this browser."
+      <p>{!ready ? "Loading trip..." : !published ? "This trip is unavailable."
         : published.cancelled ? "Cancelled trips can’t be edited." : "Switch to the host’s traveller profile to edit this trip."}</p>
       <Link className={site.buttonOutline} href="/dashboard?tab=hosting">Back to Hosting</Link>
     </div>;
@@ -181,7 +181,7 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
             }}>Discard draft</button>}
           </div>
           <h1>{published ? "Edit trip" : <>Where are we going<span>?</span></>}</h1>
-          <p>{published ? "Update your published plan in this browser." : "Share a plan. Hosting is free."}</p>
+          <p>{published ? "Update your trip details." : "Share a plan. Hosting is free."}</p>
           {!published && migrated && <p role="status">Your saved plan now uses the community-trip format. Your saved trip details are preserved. Your original draft will be backed up on this device.</p>}
           <div className={styles.progress}>
             <nav aria-label="Draft sections">
@@ -195,15 +195,6 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
         <form id="trip-editor" className={styles.editor} ref={form} onSubmit={openPreview} noValidate>
           <section id="trip-basics" className={styles.section} aria-labelledby="basics-heading">
             <h2 id="basics-heading">Trip basics</h2>
-            <div className={site.verificationNotice}>
-              <Shield size={18} aria-hidden="true" />
-              <div>
-                <p>Before accepting a request, confirm the traveller&apos;s identity. Review their profile and speak with them first.</p>
-                <Link href="/verification" target="_blank" rel="noopener noreferrer" className={site.verificationLink}>
-                  Travel safety guidance<span className="sr-only"> (opens in a new tab)</span>
-                </Link>
-              </div>
-            </div>
             <label className={styles.field}>
               Trip title
               <input {...field("title")} required maxLength={draftLimits.title} placeholder="e.g. Sunrise hike up Nandi Hills" />
@@ -322,7 +313,7 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
             </div>
             <fieldset className={styles.coverSection}>
               <legend>Cover photo</legend>
-              <p className={styles.hint}>Choose a sample photo that fits your destination.</p>
+              <p className={styles.hint}>Choose a cover photo that fits your destination.</p>
               <div className={styles.coverGrid}>
                 {covers.map((photo) => (
                   <label key={photo.src}>
@@ -361,8 +352,7 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
       </div>
 
       <Dialog id="listing-preview" title="Listing preview" dialogRef={preview} onClose={() => { setShowPreview(false); setPublishError(""); }}>
-        <p>{published ? "Editing as " : "Publishing as "}{demoProfileFor(account).displayName}. Use fictional details only. The listing stays in this browser.</p>
-        <p className={site.previewNote}>Share Yarana does not verify identities. Get to know travellers before accepting their requests.</p>
+        <p>{published ? "Editing as " : "Publishing as "}{demoProfileFor(account).displayName}. This trip is saved on this device.</p>
         {showPreview && <DraftPreview draft={draft} cover={cover} />}
         {publishError && <p role="alert" className={styles.fieldError}>{publishError}</p>}
         <div className={site.dialogActions}>

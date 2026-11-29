@@ -32,13 +32,13 @@ function Reviews({ tripId, account, eligible }: { tripId: string; account: strin
     setBusy(false);
     if (result) { setError(result); return; }
     dialog.current?.close();
-    setNotice("Trip feedback saved in this browser. Nothing was sent online.");
+    setNotice("Trip feedback saved.");
   }
   return <section className={styles.section} aria-labelledby="trip-reviews-title">
-    <div className={styles.heading}><div><h2 id="trip-reviews-title">Traveller feedback</h2><p className={styles.note}>Thoughts on the plan or the experience. Local demo reviews, not verified trips.</p></div>
+    <div className={styles.heading}><div><h2 id="trip-reviews-title">Traveller feedback</h2><p className={styles.note}>Share your thoughts on the trip.</p></div>
       {eligible && !damaged && <button className={site.buttonOutline} onClick={() => { setRating(own ? String(own.rating) : ""); setText(own?.text ?? ""); setError(""); dialog.current?.showModal(); }}>{own ? "Edit feedback" : "Leave feedback"}</button>}
     </div>
-    {damaged ? <p role="alert">Feedback could not be read. Use Reset Demo Data to start again.</p> : !reviews.length && <p className={styles.empty}>No feedback yet. Accepted travellers can share their thoughts here.</p>}
+    {damaged ? <p role="alert">Saved feedback could not be loaded. Use Reset activity to start again.</p> : !reviews.length && <p className={styles.empty}>No feedback yet. Accepted travellers can share their thoughts here.</p>}
     <p role="status" className={styles.status}>{notice}</p>
     <ul>{reviews.map(review => <li key={review.id} className={styles.review}>
       <div className={styles.author}><strong>{demoProfileFor(review.author).displayName}</strong><span aria-label={review.rating + " out of 5 stars"}>{review.rating}/5</span></div>
@@ -46,12 +46,12 @@ function Reviews({ tripId, account, eligible }: { tripId: string; account: strin
       {review.author === account && <button className={site.buttonText} onClick={async () => setNotice(await updateSocial({ remove: review.id }, account) || "Feedback removed.")}>Remove feedback</button>}
     </li>)}</ul>
     <Dialog id="trip-feedback" title={own ? "Edit trip feedback" : "Leave trip feedback"} dialogRef={dialog}>
-      <p>Your review will appear on this trip in this browser only. Don&apos;t include private contact details.</p>
+      <p>Feedback is saved on this device. Leave out private contact details.</p>
       <form className={styles.form} onSubmit={save}>
         <label>Your rating<select required value={rating} onChange={e => setRating(e.target.value)}><option value="">Choose a rating</option>{[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} {n === 1 ? "star" : "stars"}</option>)}</select></label>
         <label>Your feedback<textarea required maxLength={1200} rows={4} value={text} onChange={e => setText(e.target.value)} placeholder="What worked well? What could be better?" /></label>
         {error && <p role="alert">{error}</p>}
-        <div className={styles.actions}><button className={site.buttonPrimary} disabled={busy || !text.trim() || !rating}>{busy ? "Saving..." : "Save feedback locally"}</button><button className={site.buttonOutline} type="button" onClick={() => dialog.current?.close()}>Cancel</button></div>
+        <div className={styles.actions}><button className={site.buttonPrimary} disabled={busy || !text.trim() || !rating}>{busy ? "Saving..." : "Save feedback"}</button><button className={site.buttonOutline} type="button" onClick={() => dialog.current?.close()}>Cancel</button></div>
       </form>
     </Dialog>
   </section>;

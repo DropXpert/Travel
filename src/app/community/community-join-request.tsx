@@ -44,7 +44,7 @@ export function CommunityJoinRequest({ groups, expectations, focusOnMount = fals
       <section className={styles.done} aria-labelledby="community-done-title">
         <span className={styles.doneIcon}><Check size={23} aria-hidden="true" /></span>
         <h3 tabIndex={-1} ref={heading} id="community-done-title">Your request</h3>
-        <p>Your request is shown here only. Nothing has been sent.</p>
+        <p>Sending requests is currently unavailable.</p>
         <form method="dialog"><button className={site.buttonPrimary} type="submit">Done</button></form>
       </section>
     );
@@ -77,7 +77,6 @@ export function CommunityJoinRequest({ groups, expectations, focusOnMount = fals
         <textarea id="community-introduction" rows={3} maxLength={240}
           aria-describedby="community-introduction-hint" placeholder="What kind of trips do you enjoy?" />
         <p className={styles.fieldHint} id="community-introduction-hint">Up to 240 characters. Leave out contact details and children’s personal information.</p>
-        <p className={styles.fieldHint}>This preview stays on this screen.</p>
         <button type="submit" className={site.buttonPrimary + " " + styles.joinButton}>Review request</button>
       </form>
     </section>

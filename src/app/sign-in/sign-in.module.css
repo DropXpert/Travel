@@ -1,4 +1,4 @@
-﻿.page {
+.page {
   --night: #081f22;
   --moonlight: #f6fbf6;
   --mist: #ccdfdc;
@@ -154,8 +154,8 @@
 
 .intro h1 span { color: #ffad8a; }
 .intro p { margin-block-start: .45rem; }
-.intro p, .demoNote, .flowSteps { color: var(--mist); }
-.demoNote { font-size: var(--text-meta); line-height: 1.5; }
+.intro p, .accountNote { color: var(--mist); }
+.accountNote { font-size: var(--text-meta); line-height: 1.5; }
 
 .form, .field { display: grid; min-width: 0; }
 .form { gap: .8rem; }
@@ -174,8 +174,6 @@
 
 .fullButton { width: 100%; cursor: pointer; }
 .confirmation { display: grid; align-content: start; justify-items: start; gap: .65rem; }
-.flowSteps { display: grid; gap: .5rem; padding-inline-start: 1.25rem; list-style: decimal; }
-.flowSteps li::marker { color: #fbd1b6; font-weight: 700; }
 
 .methods { display: grid; gap: .75rem; }
 

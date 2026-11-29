@@ -186,7 +186,7 @@ type Action =
 function failure(error: string): Result { return { ok: false, error }; }
 
 export async function updateDemo(action: Action, expectedAccount?: string): Promise<Result> {
-  if (!navigator.locks) return failure("Open Share Yarana over HTTPS or localhost to save demo changes.");
+  if (!navigator.locks) return failure("Saving changes requires a secure connection.");
   try {
     return await navigator.locks.request(key, (): Result => {
       function commit(state: DemoState, id?: string): Result {
@@ -202,15 +202,15 @@ export async function updateDemo(action: Action, expectedAccount?: string): Prom
         return { ok: true };
       }
       const state = decodeState(localStorage.getItem(key));
-      if (!state) return failure("Demo data could not be read. Use Reset Demo Data to start again.");
-      if (action.type === "switch") return isAccount(action.account) ? commit({ ...state, account: action.account }) : failure("Choose a demo traveller.");
-      if (state.account !== expectedAccount) return failure("The demo traveller changed. Review the current account and try again.");
+      if (!state) return failure("Saved activity could not be loaded. Use Reset activity to start again.");
+      if (action.type === "switch") return isAccount(action.account) ? commit({ ...state, account: action.account }) : failure("Choose a traveller.");
+      if (state.account !== expectedAccount) return failure("The selected traveller changed. Check your selection and try again.");
       const { account, trips, requests } = state;
       const listings = demoListings(state);
 
       if (action.type === "publish" || action.type === "edit" || action.type === "cancel-trip") {
         const current = action.type === "publish" ? undefined : trips.find(({ id }) => id === action.id);
-        if (action.type !== "publish" && (!current || current.hostId !== account || current.cancelled)) return failure("Only the host can manage an active demo trip.");
+        if (action.type !== "publish" && (!current || current.hostId !== account || current.cancelled)) return failure("Only the host can manage an active trip.");
         if (action.type === "cancel-trip") {
           return commit({ ...state,
             trips: trips.map((trip) => trip.id === action.id ? { ...trip, cancelled: true } : trip),
@@ -234,8 +234,8 @@ export async function updateDemo(action: Action, expectedAccount?: string): Prom
       if (action.type === "join") {
         const listing = listings.find(({ trip }) => trip.id === action.tripId);
         if (!listing || listing.cancelled) return failure("This trip is unavailable.");
-        if (requests.some(({ tripId, requesterId }) => tripId === action.tripId && requesterId === account)) return failure("You already have a demo request for this trip.");
-        if (!listingAccepts(listing, account, action.partySize)) return failure("Your demo account or party size is ineligible for this trip.");
+        if (requests.some(({ tripId, requesterId }) => tripId === action.tripId && requesterId === account)) return failure("You already have a request for this trip.");
+        if (!listingAccepts(listing, account, action.partySize)) return failure("Your traveller type or party size doesn’t match this trip.");
         if (action.partySize > availableSpots(listing.trip)) return failure("There aren’t enough spots for your party.");
         return commit({ ...state, requests: [...requests, {
           id: "demo-" + crypto.randomUUID(), tripId: action.tripId, requesterId: account,
@@ -257,6 +257,6 @@ export async function updateDemo(action: Action, expectedAccount?: string): Prom
       return commit({ ...state, requests: requests.map((item) => item.id === request.id ? { ...item, status } : item) });
     });
   } catch {
-    return failure("Demo storage is unavailable. Your changes could not be saved.");
+    return failure("Your changes couldn’t be saved. Check that storage is available and try again.");
   }
 }

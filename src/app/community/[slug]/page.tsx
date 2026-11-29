@@ -99,7 +99,7 @@ export default async function CommunityDetailsPage({ params }: Props) {
             <div className={styles.joinAction}>
               <DialogButton dialogId={joinDialogId} className={site.buttonPrimary + " " + styles.joinButton}>Request to Join</DialogButton>
             </div>
-            <p className={styles.joinNote}>Free to participate. Requests stay on this screen.</p>
+            <p className={styles.joinNote}>Free to participate.</p>
           </aside>
 
           <section className={styles.related} aria-labelledby="community-trips">

@@ -59,7 +59,7 @@ export function ProfileView({ profile, cover, hostedTrips = [], own = false, act
         )}
         <div className={styles.identity}>
           <ProfileAvatar name={profile.displayName} tone={profile.avatarTone} />
-          <p className={styles.profileTag}>{own ? "Editable sample profile" : "Sample traveller profile"}</p>
+          <p className={styles.profileTag}>Traveller profile</p>
           <h1 id="profile-title">{profile.displayName}</h1>
           <ul className={styles.metadata}>
             {profile.homeCity && <li><MapPin size={17} aria-hidden="true" />{profile.homeCity}</li>}
@@ -141,9 +141,8 @@ export function ProfileView({ profile, cover, hostedTrips = [], own = false, act
           {!own && (
             <>
               <DialogButton dialogId="report-profile" className={styles.reportButton}>Report profile</DialogButton>
-              <Dialog id="report-profile" title="Reporting preview">
-                <p>This is a design preview for reporting {profile.displayName}.</p>
-                <p>On live profiles, reporting helps flag impersonation, harassment or unsafe travel behaviour.</p>
+              <Dialog id="report-profile" title="Report profile">
+                <p>Profile reporting is currently unavailable.</p>
                 <form method="dialog"><button type="submit" className={site.buttonPrimary}>Done</button></form>
               </Dialog>
             </>

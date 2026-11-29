@@ -24,13 +24,12 @@ export function DemoActivity({ hosting }: { hosting: boolean }) {
   return (
     <div className={site.demoPanel}>
       <h2>{hosting ? "Trips you host" : "Your join requests"}</h2>
-      <p>Your activity stays in this browser.</p>
       <p role="status">{notice}</p>
       {hosting ? (hosted.length ? (
         <ul>{hosted.map(({ trip, date, local, cancelled }) => (
           <li key={trip.id}>
             <h3><Link className={site.buttonText} href={tripHref(trip.slug)}>{trip.title}</Link></h3>
-            <p>{date} · {cancelled ? "Cancelled trip" : local ? "Published trip" : "Sample trip"}</p>
+            <p>{date}{cancelled && " · Cancelled"}</p>
             {!cancelled && <p>{availableSpots(trip)} spots left</p>}
             <div className={site.dialogActions}>
               <Link href={"/dashboard/requests?trip=" + encodeURIComponent(trip.id)} className={site.buttonOutline}>Manage requests</Link>

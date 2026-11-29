@@ -54,7 +54,7 @@ export function ConnectedTripGroup({ slug }: { slug: string }) {
 
   if (!ready || !canOpen) return <div className={site.container + " " + site.demoPanel}>
     <h1>Trip Group Space</h1>
-    <p>{!ready ? "Loading group..." : !listing ? "This group is unavailable in this browser."
+    <p>{!ready ? "Loading group..." : !listing ? "This group is unavailable."
       : listing.cancelled ? "This trip was cancelled." : "Switch to the host or an accepted traveller to open the group."}</p>
     <Link className={site.buttonOutline} href={tripHref(slug)}>Back to trip details</Link>
   </div>;
@@ -70,7 +70,7 @@ export function ConnectedTripGroup({ slug }: { slug: string }) {
 }
 
 function TripGroupSpace({ group }: { group: TripGroupDemo }) {
-  const { listing: { trip, host, photo, date }, members, meeting, messages, announcements } = group;
+  const { listing: { trip, photo, date }, members, meeting, messages, announcements } = group;
   const active = useSyncExternalStore<Tab>(subscribeTab, browserTab, () => "overview");
   const [checked, setChecked] = useState<readonly string[]>([]);
   const tabList = useRef<HTMLDivElement>(null);
@@ -146,7 +146,7 @@ function TripGroupSpace({ group }: { group: TripGroupDemo }) {
             <div className={styles.overview}>
               <section className={styles.announcements} aria-labelledby="group-announcements">
                 <h2 id="group-announcements"><Megaphone size={23} aria-hidden="true" />Host announcements</h2>
-                <p className={styles.lead}>{announcements.length ? "Fictional examples from " + host.displayName + "." : "No announcements for this trip yet."}</p>
+                {!announcements.length && <p className={styles.lead}>No announcements for this trip yet.</p>}
                 <ul>{announcements.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
               </section>
               <section className={styles.meeting} aria-labelledby="group-meeting">
@@ -171,7 +171,7 @@ function TripGroupSpace({ group }: { group: TripGroupDemo }) {
                       <h3><Link className={styles.textLink} href={travellerHref(traveller.handle)}>{traveller.displayName}</Link></h3>
                       <p>{profileTypeLabels[traveller.group]}{!isHost && (" · " + partySize + (partySize === 1 ? " person" : " people"))}</p>
                     </div>
-                    <span className={styles.memberStatus} data-host={isHost || undefined}>{isHost ? "Sample host" : "Sample participant"}</span>
+                    <span className={styles.memberStatus} data-host={isHost || undefined}>{isHost ? "Host" : "Participant"}</span>
                   </li>
                 ))}
               </ul>
@@ -194,9 +194,9 @@ function TripGroupSpace({ group }: { group: TripGroupDemo }) {
           {id === active && id === "chat" && (
             <div className={styles.conversation}>
               <h2><MessageCircle size={23} aria-hidden="true" />Group Chat</h2>
-              <p className={styles.lead}>Fictional conversation · All times IST</p>
+              <p className={styles.lead}>All times IST</p>
               <aside className={styles.chatAnnouncement}><Megaphone size={19} aria-hidden="true" /><div>
-                <h3>Sample host announcement</h3><p>{announcements[0]?.text ?? "No messages for this trip."}</p>
+                <h3>Host announcement</h3><p>{announcements[0]?.text ?? "No messages for this trip."}</p>
               </div></aside>
               <ol className={styles.messages}>
                 {messages.map(({ id, traveller, host: isHost, text, time }) => (
@@ -211,9 +211,8 @@ function TripGroupSpace({ group }: { group: TripGroupDemo }) {
               </ol>
               <ChatLocation tripId={trip.id} />
               <label className={styles.composer}>Message
-                <input disabled placeholder="Messaging is unavailable" aria-describedby="group-chat-note" />
+                <input disabled placeholder="Messaging is unavailable" />
               </label>
-              <p id="group-chat-note" className={styles.lead}>Text messages are samples. Shared locations stay in this browser; chat is not connected.</p>
             </div>
           )}
 

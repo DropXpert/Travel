@@ -26,7 +26,7 @@ export function safeAuthReturn(value: string | string[] | undefined) {
   try {
     const url = new URL(value, origin);
     const path = url.pathname.replace(/\/$/, "") || "/";
-    const isPublicPage = ["/", "/explore", "/community", "/dashboard", "/dashboard/requests", "/profile", "/verification"].includes(path);
+    const isPublicPage = ["/", "/app", "/explore", "/community", "/dashboard", "/dashboard/requests", "/profile", "/verification"].includes(path);
     const isDetailPage = /^\/(trips|travellers|community)\/[a-z0-9-]+$/.test(path);
     const isGroupPage = /^\/trips\/[a-z0-9-]+\/group$/.test(path);
     return url.origin === origin && (isPublicPage || isDetailPage || isGroupPage) ? path + url.search + url.hash : "/";

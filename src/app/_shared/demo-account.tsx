@@ -29,8 +29,7 @@ export function DemoAccount() {
         </button>
       </div>
       <Dialog id="demo-account" title="Switch Traveller" dialogRef={dialog} onClose={() => setConfirming(false)}>
-        <p>Switch fictional travellers to try hosting and joining. Trips and requests stay in this browser.</p>
-        {damaged && <p role="alert">Demo data could not be read. Reset it to continue.</p>}
+        {damaged && <p role="alert">Saved activity could not be loaded. Reset it to continue.</p>}
         <label className={styles.demoField}>
           Choose traveller
           <select value={state.account} disabled={damaged || confirming} onChange={async (event) => {
@@ -43,17 +42,17 @@ export function DemoAccount() {
         <p role="status">{notice}</p>
         {confirming ? (
           <>
-            <p>Reset demo data? This removes published demo trips, request changes, photos, trip feedback and shared locations, and restores the sample accounts. Your drafts and bookmarks are kept.</p>
+            <p>Resetting clears trips you created, request activity, photos, feedback and saved locations on this device. Your drafts and saved trips are kept.</p>
             <div className={styles.dialogActions}>
-              <button ref={keep} className={styles.buttonOutline} type="button" onClick={() => changeConfirmation(false)}>Keep demo data</button>
+              <button ref={keep} className={styles.buttonOutline} type="button" onClick={() => changeConfirmation(false)}>Keep activity</button>
               <button className={styles.buttonPrimary} type="button" onClick={async () => {
                 const result = await updateDemo({ type: "reset" });
-                setNotice(result.ok ? "Demo data reset." : result.error);
+                setNotice(result.ok ? "Activity reset." : result.error);
                 if (result.ok) changeConfirmation(false);
               }}>Confirm reset</button>
             </div>
           </>
-        ) : <button ref={reset} className={styles.buttonOutline} type="button" onClick={() => changeConfirmation(true)}>Reset Demo Data</button>}
+        ) : <button ref={reset} className={styles.buttonOutline} type="button" onClick={() => changeConfirmation(true)}>Reset activity</button>}
       </Dialog>
     </div>
   );

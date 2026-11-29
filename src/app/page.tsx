@@ -1,109 +1,136 @@
-﻿import { ArrowRight, Compass, MapPin, Plus, UsersRound } from "lucide-react";
+﻿import { ArrowDown, ArrowRight, Compass, Footprints, MapPin, Mountain, UserRound, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { communities } from "@/data/communities";
 import { photos, tripListings } from "@/data/trip-listings";
-import { TripDiscovery } from "./_home/trip-discovery";
-import styles from "./_home/home.module.css";
-import { DemoAccount } from "./_shared/demo-account";
+import { authHref } from "@/navigation/auth";
+import { SiteBrand } from "./_shared/brand";
+import { DialogButton } from "./_shared/dialog-button";
+import { PhotoCredits } from "./_shared/photo-credits";
 import { siteOpenGraph } from "./_shared/public-metadata";
-import { SiteShell } from "./_shared/site-shell";
 import site from "./_shared/site.module.css";
+import styles from "./landing.module.css";
 
-const lake = "/brand/himalayan-lake.webp";
-const featuredTrips = new Set([
-  "nandi-hills-morning-hike", "coorg-coffee-country-road-trip",
-  "guided-harishchandragad-trek", "vagamon-slow-weekend",
-]);
-const destinations = tripListings.filter(({ trip }) => featuredTrips.has(trip.slug));
+const forest = "/brand/forest-trail.webp";
+const featured = new Set(["nandi-hills-morning-hike", "vagamon-slow-weekend", "lake-pichola-weekend", "guided-harishchandragad-trek"]);
+const destinations = tripListings.filter(({ trip }) => featured.has(trip.slug));
+
+const routeSteps = [
+  { title: "Pick a place", text: "Find hikes, road trips and weekends that fit your dates and your pace.", photo: photos.coorg, icon: Compass },
+  { title: "Meet your crew", text: "Read the host’s plan, introduce yourself and request to join.", photo: photos.people, icon: UsersRound },
+  { title: "Make the plan together", text: "Once you’re accepted, agree on the route and meeting point in your trip space. Have your own idea? Create a trip and host it.", photo: photos.hero, icon: MapPin },
+];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { ...siteOpenGraph, url: "/", images: [{ url: lake, alt: "Illustrated Himalayan lakeside overlook" }] },
+  openGraph: { ...siteOpenGraph, url: "/", images: [{ url: forest, alt: "Misty Himalayan forest trail" }] },
 };
 
-export default function HomePage() {
+export default function LandingPage() {
   return (
-    <SiteShell isHome>
-      <section className={styles.hero} aria-labelledby="hero-title">
-        <Image className={styles.heroImage} src={lake} alt="" fill preload sizes="100vw" />
-        <div className={styles.heroInner + " " + site.container}>
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Community travel across India</p>
-            <h1 id="hero-title">Find your people.<br /><span>Share the adventure.</span></h1>
-            <p>Find a crew for your next trek, road trip or long weekend. Come solo, as a couple or with family.</p>
-            <div className={styles.actions}>
-              <Link href="/explore" className={site.buttonPrimary}><Compass size={18} aria-hidden="true" /> Explore Trips</Link>
-              <Link href="/trips/new" className={site.buttonOnDark}><Plus size={18} aria-hidden="true" /> Create Trip</Link>
+    <div className={styles.landing}>
+      <a className={site.skipLink} href="#landing-main">Skip to content</a>
+      <div className={styles.frame}>
+        <header className={styles.header}>
+          <div className={styles.container + " " + styles.headerInner}>
+            <SiteBrand href="/" />
+            <nav aria-label="Website navigation">
+              <a href="#how-it-works">How it works</a>
+              <a href="#destinations">Destinations</a>
+            </nav>
+            <Link href="/app" className={styles.open}>Open app <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </header>
+
+        <main id="landing-main" tabIndex={-1}>
+          <section className={styles.hero} aria-labelledby="hero-title">
+            <Image className={styles.heroImage} src={forest} alt="" fill preload sizes="(min-width: 1440px) 1344px, 100vw" />
+            <div className={styles.heroInner}>
+              <p className={styles.eyebrow}>Community travel across India</p>
+              <h1 id="hero-title">Find your people.<br /><span>Share the adventure.</span></h1>
+              <p>Plan a sunrise hike, a road trip or a weekend away with people who want to go too.</p>
+              <div className={styles.actions}>
+                <Link href="/app" className={site.buttonPrimary}>Explore trips <ArrowRight size={18} aria-hidden="true" /></Link>
+                <a href="#how-it-works" className={site.buttonOnDark}>How it works <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
             </div>
+          </section>
+
+          <section className={styles.audience + " " + styles.container} aria-labelledby="audience-title">
+            <div className={styles.sectionHead}>
+              <h2 id="audience-title">Good company for the way you travel</h2>
+              <p>Free to explore, free to host, free to join.</p>
+            </div>
+            <ul className={styles.travellers}>
+              <li><Link href="/app?traveller=solo"><UserRound size={24} aria-hidden="true" /><strong>Solo travellers</strong><span>Find someone to go with</span></Link></li>
+              <li><Link href="/app?traveller=couple"><Footprints size={24} aria-hidden="true" /><strong>Couples</strong><span>Find a trip for two</span></Link></li>
+              <li><Link href="/app?traveller=family"><UsersRound size={24} aria-hidden="true" /><strong>Families</strong><span>Find plans for all ages</span></Link></li>
+            </ul>
+          </section>
+
+          <section id="how-it-works" className={styles.journey + " " + styles.container} aria-labelledby="journey-title">
+            <div className={styles.sectionHead}>
+              <p className={styles.eyebrow}>How it works</p>
+              <h2 id="journey-title">From a plan to a trip together</h2>
+            </div>
+            <ol className={styles.trail}>
+              {routeSteps.map(({ title, text, photo, icon: Icon }) => (
+                <li key={title} className={styles.step}>
+                  <div className={styles.stepCopy}>
+                    <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                  <div className={styles.stepPhoto}>
+                    <Image fill src={photo.src} alt={photo.alt} sizes="(min-width: 1200px) 460px, (min-width: 720px) 43vw, calc(100vw - 56px)" />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="destinations" className={styles.destinations + " " + styles.container} aria-labelledby="destinations-title">
+            <div className={styles.sectionHead}>
+              <h2 id="destinations-title">Somewhere worth sharing</h2>
+              <p>Pick a place to see trips headed there.</p>
+            </div>
+            <ul className={styles.gallery}>
+              {destinations.map(({ trip, photo }) => {
+                const [place, region] = trip.destination.split(", ");
+                return (
+                  <li key={trip.id}>
+                    <Link href={"/explore?destination=" + encodeURIComponent(trip.destination)}>
+                      <Image fill src={photo.src} alt="" sizes="(min-width: 1200px) 250px, (min-width: 800px) 23vw, 44vw" />
+                      <span><small>{region}</small><strong>{place}</strong></span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section className={styles.finalCall} aria-labelledby="start-title">
+            <Mountain size={29} strokeWidth={1.4} aria-hidden="true" />
+            <h2 id="start-title">Where are we going?</h2>
+            <div className={styles.actions}>
+              <Link href="/app" className={site.buttonPrimary}>Open Share Yarana <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link href={authHref("signup", "/app")} className={site.buttonOnDark}>Sign up</Link>
+            </div>
+          </section>
+        </main>
+
+        <footer className={styles.footer}>
+          <div className={styles.container + " " + styles.footerInner}>
+            <SiteBrand href="/" />
+            <nav aria-label="Website footer">
+              <Link href="/verification">Travel safety</Link>
+              <DialogButton dialogId="photo-credits" className={site.buttonText}>Photo credits</DialogButton>
+            </nav>
           </div>
-          <ul className={styles.heroLinks}>
-            <li><Link href="#destinations-title"><MapPin size={19} aria-hidden="true" /><span>Explore by destination</span><ArrowRight size={16} aria-hidden="true" /></Link></li>
-            <li><Link href="#communities-title"><UsersRound size={19} aria-hidden="true" /><span>Find your travel crew</span><ArrowRight size={16} aria-hidden="true" /></Link></li>
-            <li><Link href="#how-it-works"><Compass size={19} aria-hidden="true" /><span>See how it works</span><ArrowRight size={16} aria-hidden="true" /></Link></li>
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.destinations + " " + site.container} aria-labelledby="destinations-title">
-        <div className={styles.sectionHeading}>
-          <div><h2 id="destinations-title">Somewhere worth sharing</h2><p>Pick a place. See what people are planning there.</p></div>
-          <Link href="/explore">Explore all <ArrowRight size={16} aria-hidden="true" /></Link>
-        </div>
-        <ul className={styles.destinationGrid}>
-          {destinations.map(({ trip, photo }) => {
-            const [name, region] = trip.destination.split(", ");
-            return <li key={trip.id}>
-              <Link className={styles.photoTile} href={"/explore?destination=" + encodeURIComponent(trip.destination)}>
-                <Image src={photo.src} alt="" fill sizes="(min-width: 1264px) 290px, (min-width: 800px) 23vw, 45vw" />
-                <span className={styles.tileCaption}><small>{region}</small><strong>{name}</strong></span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </li>;
-          })}
-        </ul>
-      </section>
-
-      <section className={styles.communityFeature} aria-labelledby="communities-title">
-        <Image className={styles.featureBackdrop} src={photos.coorg.src} alt="" fill sizes="100vw" />
-        <div className={styles.featureInner + " " + site.container}>
-          <div>
-            <h2 id="communities-title">Find your kind of crew.</h2>
-            <p>Meet hikers, road trippers and weekend explorers who travel at your pace.</p>
-            <Link href="/community" className={site.buttonOnDark}>Discover communities <ArrowRight size={16} aria-hidden="true" /></Link>
-          </div>
-          <ul className={styles.communityTiles}>
-            {communities.slice(0, 3).map(({ id, name, city, photo }) => (
-              <li key={id}>
-                <Link href={"/community/" + id} className={styles.photoTile}>
-                  <Image src={photos[photo].src} alt="" fill sizes="(min-width: 1264px) 220px, (min-width: 800px) 18vw, 45vw" />
-                  <span className={styles.tileCaption}><small>{city}</small><strong>{name}</strong></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <div className={styles.discoveryLayout}>
-        <DemoAccount />
-        <div className={site.container}>
-          <Suspense fallback={<p>Loading travel plans…</p>}><TripDiscovery /></Suspense>
-        </div>
+        </footer>
       </div>
-
-      <section id="how-it-works" className={styles.how + " " + site.container} aria-labelledby="how-title">
-        <div className={styles.sectionHeading}><h2 id="how-title">From a plan to a trip together</h2></div>
-        <ol>
-          <li><Compass size={21} aria-hidden="true" /><h3>Find a trip</h3><p>Pick a destination and check that the dates, pace and group suit you.</p></li>
-          <li><UsersRound size={21} aria-hidden="true" /><h3>Request to join</h3><p>Introduce yourself to the host. They decide who joins their trip.</p></li>
-          <li><MapPin size={21} aria-hidden="true" /><h3>Make a plan together</h3><p>Once accepted, use the group space to agree on the itinerary and meeting point.</p></li>
-        </ol>
-        <p className={styles.closing}>Free to explore, free to host, free to join. Find your people. Share the adventure.</p>
-        <Link href="/verification" className={site.verificationLink}>Travel safety guidance <ArrowRight size={16} aria-hidden="true" /></Link>
-      </section>
-    </SiteShell>
+      <PhotoCredits forestHero />
+    </div>
   );
 }

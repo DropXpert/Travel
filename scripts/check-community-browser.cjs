@@ -10,7 +10,7 @@ const engine = process.env.SIDETRAIL_BROWSER || "chromium";
 const artifacts = path.join(os.tmpdir(), "sidetrail-community-check-" + engine);
 fs.mkdirSync(artifacts, { recursive: true });
 const widths = [320, 375, 390, 768, 1024, 1440];
-const routes = ["/", "/explore", "/trips/new", "/trips/guided-harishchandragad-trek",
+const routes = ["/", "/app", "/explore", "/trips/new", "/trips/guided-harishchandragad-trek",
   "/trips/lake-pichola-weekend", "/trips/riverside-rishikesh-weekend", "/profile",
   "/travellers/meera-wanders", "/community", "/community/pune-sunrise-hikers", "/dashboard",
   "/dashboard/requests", "/trips/sinhagad-sunrise-hike/group", "/onboarding", "/sign-in?mode=signup", "/verification"];
@@ -81,17 +81,24 @@ async function main() {
         await page.getByRole("link", { name: "Share Yarana home", exact: true }).first().waitFor();
         assert.match(await page.title(), /Share Yarana/);
         assert.doesNotMatch(await page.locator("body").innerText(), /sidetrail|commercial trip|organiser price|book now|buy ticket|checkout|pay now|estimated.*(?:budget|expense)|budget not specified|no expected expenses|\u20b9/i);
+        assert.doesNotMatch(await page.locator("body").innerText(), /\b(?:demo|fictional|sample (?:trip|profile|request|traveller)|walkthrough|design preview|prototype)\b/i);
         if (route === "/") {
-          await page.getByRole("navigation", { name: "Share Yarana main navigation" }).waitFor();
-          await page.getByText("Free to explore, free to host, free to join. Find your people. Share the adventure.").waitFor();
+          assert.equal(new URL(page.url()).pathname, "/", "Landing stays on the public URL");
+          assert.equal(await page.getByRole("link", { name: "Open app", exact: true }).getAttribute("href"), "/app");
+          assert.equal(await page.getByRole("navigation", { name: "Share Yarana main navigation" }).count(), 0);
+          assert.equal(await page.getByRole("button", { name: /^Switch Traveller/ }).count(), 0);
+          assert.equal(await page.locator("#trips").count(), 0);
           assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://shareyarana.com");
           assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute("content"), "Share Yarana");
           assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "/share-yarana-icon.png");
           const headingSize = await page.locator("#hero-title").evaluate(el => parseFloat(getComputedStyle(el).fontSize));
           assert.ok(headingSize <= (width < 768 ? 28 : 44), "compact hero heading");
+          await page.locator('img[src*="forest-trail"]').evaluate(image => image.decode());
+          if ([375, 1440].includes(width)) await page.screenshot({ path: path.join(artifacts, "homepage-" + width + ".png"), fullPage: true });
+        } else if (route === "/app") {
+          await page.getByRole("navigation", { name: "Share Yarana main navigation" }).waitFor();
           await page.getByRole("button", { name: "Everyone", exact: true }).waitFor();
           assert.equal(await page.getByRole("button", { name: "Everyone", exact: true }).getAttribute("aria-pressed"), "true");
-          if ([375, 1440].includes(width)) await page.screenshot({ path: path.join(artifacts, "homepage-" + width + ".png"), fullPage: true });
         }
         await assertTypography(route);
         results.push({ width, route, status: "pass" });
@@ -106,9 +113,15 @@ async function main() {
     }
 
     await visit("/");
+    await page.getByRole("link", { name: "Families Find plans for all ages" }).click();
+    await page.waitForURL("**/app?traveller=family");
+    await page.getByRole("button", { name: "Families", exact: true, pressed: true }).waitFor();
+    await visit("/");
+    await page.getByRole("link", { name: "Open app", exact: true }).click();
+    await page.waitForURL("**/app");
     await page.getByRole("button", { name: "Everyone", exact: true }).waitFor();
     const initialCards = await page.locator("#trips article").count();
-    assert.ok(initialCards >= 7, "homepage includes all sample listings");
+    assert.ok(initialCards >= 7, "app feed includes all sample listings");
     for (const label of ["Solo", "Couples", "Families"]) {
       await page.getByRole("button", { name: label, exact: true }).click();
       const expected = label === "Solo" ? "Solo travellers" : label;
@@ -127,6 +140,7 @@ async function main() {
     await reload();
     assert.equal(await bookmark.getAttribute("aria-pressed"), "true");
     await bookmark.click();
+    await visit("/");
     const destination = page.getByRole("region", { name: "Somewhere worth sharing" }).getByRole("link").nth(1);
     await destination.click();
     await page.waitForURL(/\/explore\?destination=/);
@@ -219,7 +233,7 @@ async function main() {
     await page.locator('#join-trip [name="participants"]').fill("2");
     await page.getByRole("button", { name: "Send request", exact: true }).click();
     await page.getByRole("heading", { name: "Request saved" }).waitFor();
-    assert.ok((await page.locator("#join-trip").innerText()).includes("Your request is pending"));
+    assert.ok((await page.locator("#join-trip").innerText()).includes("Pending · Saved on this device"));
     await assertFits("join preview");
     await page.getByRole("button", { name: "Done", exact: true }).click();
 
@@ -265,14 +279,14 @@ async function main() {
     assert.equal(await page.getByRole("button", { name: "Request to Join", exact: true }).count(), 0, "host cannot request own trip");
 
     await switchDemo("traveller-nairs");
-    await visit("/");
+    await visit("/app");
     const localCard = page.locator("#trips article").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
     await localCard.getByRole("link", { name: "Request to Join", exact: true }).waitFor();
     await localCard.getByRole("link", { name: "Request to Join", exact: true }).click();
     await page.waitForURL("**" + tripPath);
     await page.goBack();
     await localCard.getByRole("heading", { name: title, exact: true }).waitFor();
-    await assertFits("homepage published trip with long text");
+    await assertFits("app feed with a long published trip title");
     await visit("/trips/nandi-hills-morning-hike");
     await page.getByRole("region", { name: "Trip availability and join" }).getByText(/Your traveller isn’t eligible/).waitFor();
     assert.equal(await page.getByRole("button", { name: "Request to Join", exact: true }).count(), 0, "ineligible family cannot join");
@@ -326,8 +340,8 @@ async function main() {
     await page.waitForURL("**" + tripPath);
     await page.getByRole("heading", { name: revised, exact: true }).waitFor();
     assert.equal(await page.evaluate(({ demoKey, tripId }) => JSON.parse(localStorage.getItem(demoKey)).trips.find(trip => trip.id === tripId).draft.budget, { demoKey, tripId }), legacy.budget, "editing preserves retired draft data");
-    await page.getByRole("button", { name: "View local trip link", exact: true }).click();
-    await page.getByText("This link opens the trip in this browser only.", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "View trip link", exact: true }).click();
+    await page.getByText("This trip link works only on this device.", { exact: true }).waitFor();
     await page.keyboard.press("Escape");
 
     await visit("/travellers/meera-wanders");
@@ -372,7 +386,7 @@ async function main() {
     await otherTab.goto(base + tripPath, { waitUntil: "domcontentloaded" });
     await otherTab.getByText("1 spot available", { exact: true }).first().waitFor();
     const homeTab = await context.newPage();
-    await homeTab.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await homeTab.goto(base + "/app", { waitUntil: "domcontentloaded" });
     const homeCard = homeTab.locator("#trips article").filter({ has: homeTab.getByRole("heading", { name: revised, exact: true }) });
     await homeCard.getByText("1 spot left", { exact: true }).waitFor();
     await homeCard.getByRole("link", { name: "Accepted request", exact: true }).waitFor();
@@ -392,7 +406,7 @@ async function main() {
     const revisedRow = page.locator("li").filter({ has: page.getByRole("link", { name: revised, exact: true }) });
     await revisedRow.getByRole("button", { name: "Cancel trip", exact: true }).click();
     await page.getByRole("button", { name: "Confirm cancellation", exact: true }).click();
-    await revisedRow.getByText(/Cancelled trip/).waitFor();
+    await revisedRow.getByText(/· Cancelled$/).waitFor();
     await homeCard.waitFor({ state: "detached" });
     await homeTab.close();
     await visit("/explore?q=Coorg%20together%20demo");
@@ -404,15 +418,15 @@ async function main() {
     await page.evaluate((key) => localStorage.setItem(key, "{broken"), demoKey);
     await reload();
     await page.getByRole("button", { name: /^Switch Traveller/ }).click();
-    await page.getByRole("alert").getByText(/Demo data could not be read/).waitFor();
-    await page.getByRole("button", { name: "Reset Demo Data", exact: true }).click();
-    await page.waitForFunction(() => document.activeElement?.textContent === "Keep demo data");
-    await page.getByRole("button", { name: "Keep demo data", exact: true }).click();
-    await page.waitForFunction(() => document.activeElement?.textContent === "Reset Demo Data");
+    await page.getByRole("alert").getByText(/Saved activity could not be loaded/).waitFor();
+    await page.getByRole("button", { name: "Reset activity", exact: true }).click();
+    await page.waitForFunction(() => document.activeElement?.textContent === "Keep activity");
+    await page.getByRole("button", { name: "Keep activity", exact: true }).click();
+    await page.waitForFunction(() => document.activeElement?.textContent === "Reset activity");
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), demoKey), "{broken");
-    await page.getByRole("button", { name: "Reset Demo Data", exact: true }).click();
+    await page.getByRole("button", { name: "Reset activity", exact: true }).click();
     await page.getByRole("button", { name: "Confirm reset", exact: true }).click();
-    await page.getByText("Demo data reset.", { exact: true }).waitFor();
+    await page.getByText("Activity reset.", { exact: true }).waitFor();
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), demoKey), null);
     const afterReset = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
     for (const protectedKey of ["sidetrail-trip-draft-v1", "sidetrail-trip-draft-v1-original", "sidetrail-saved-trip-ids-v1"]) {
@@ -442,14 +456,14 @@ async function main() {
     }
     const localGroupResponse = await draftTab.goto(base + group + "?audit=missing");
     assert.equal(localGroupResponse.status(), 200);
-    await draftTab.getByText("This group is unavailable in this browser.", { exact: true }).waitFor();
+    await draftTab.getByText("This group is unavailable.", { exact: true }).waitFor();
     await draftTab.close();
     const unsupported = await context.newPage();
     await unsupported.addInitScript(() => Object.defineProperty(navigator, "locks", { value: undefined }));
     await unsupported.goto(base + "/explore");
     await unsupported.getByRole("button", { name: /^Switch Traveller/ }).click();
     await unsupported.getByLabel("Choose traveller").selectOption("traveller-kavya-dev");
-    await unsupported.getByText("Open Share Yarana over HTTPS or localhost to save demo changes.", { exact: true }).waitFor();
+    await unsupported.getByText("Saving changes requires a secure connection.", { exact: true }).waitFor();
     await unsupported.close();
     console.log("Connected demo journey passed, including editing, eligibility, overbooking, cross-tab cancellation, reset and protected data.");
     assert.deepEqual(errors, [], "Browser console and runtime errors");

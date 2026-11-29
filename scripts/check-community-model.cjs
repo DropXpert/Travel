@@ -140,7 +140,7 @@ async function socialChecks() {
   assert.equal(decodeSocial(storage.get(socialStorageKey)).filter(e => e.kind === "review").length, 1, "editing replaces own review");
   await updateDemo({ type: "switch", account: author });
   for (let i = 1; i < 6; i++) assert.equal(await updateSocial({ add: photo }, author), "");
-  assert.match(await updateSocial({ add: photo }, author), /full/);
+  assert.match(await updateSocial({ add: photo }, author), /storage limit/);
   const beforeFailure = storage.get(socialStorageKey);
   failKey = socialStorageKey;
   assert.notEqual(await updateSocial({ remove: originalPhoto.id }, author), "");

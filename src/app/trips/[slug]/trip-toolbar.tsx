@@ -56,9 +56,9 @@ export function TripToolbar({ id, title, slug, local }: { id: string; title: str
           <ArrowLeft size={20} aria-hidden="true" />
           <span>Back to trips</span>
         </Link>
-        <SiteBrand className={styles.mobileBrand} href="/" />
+        <SiteBrand className={styles.mobileBrand} href="/app" />
         <div className={styles.toolbarActions}>
-          <button type="button" className={styles.toolButton} aria-label={local ? "View local trip link" : "Share trip"} onClick={shareTrip}>
+          <button type="button" className={styles.toolButton} aria-label={local ? "View trip link" : "Share trip"} onClick={shareTrip}>
             <Share2 size={19} aria-hidden="true" />
             <span>{local ? "Trip link" : "Share"}</span>
           </button>
@@ -70,8 +70,8 @@ export function TripToolbar({ id, title, slug, local }: { id: string; title: str
       </div>
       <p className={styles.toolbarStatus} role="status">{feedback}</p>
 
-      <Dialog id="share-trip" title={local ? "Local trip link" : "Share this trip"} dialogRef={shareDialog}>
-        <p>{local ? "This link opens the trip in this browser only." : "Select and copy the link to share it with someone."}</p>
+      <Dialog id="share-trip" title={local ? "Trip link" : "Share this trip"} dialogRef={shareDialog}>
+        <p>{local ? "This trip link works only on this device." : "Select and copy the link to share it with someone."}</p>
         <label className={styles.shareField}>
           Trip link
           <input readOnly value={shareLink} onFocus={(event) => event.currentTarget.select()} />

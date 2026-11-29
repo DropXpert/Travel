@@ -60,7 +60,7 @@ export async function updateSocial(action: { add: NewEntry } | { remove: string 
       const demo = getDemoSnapshot();
       if (demo.damaged || demo.state.account !== account) return "The traveller or trip data changed. Please try again.";
       const entries = decodeSocial(read());
-      if (!entries) return "Saved posts could not be read. Reset Demo Data to start again; your drafts are kept.";
+      if (!entries) return "Saved posts could not be loaded. Use Reset activity to start again.";
       let next: SocialEntry[];
       if ("remove" in action) {
         if (!entries.some(e => e.id === action.remove && e.author === account)) return "You can only remove your own contributions.";
@@ -76,7 +76,7 @@ export async function updateSocial(action: { add: NewEntry } | { remove: string 
           }
         }
         next = [...entries.filter(e => !(entry.kind === "review" && e.kind === "review" && e.tripId === entry.tripId && e.author === account)), entry];
-        if (!decodeSocial(JSON.stringify({ version: 1, entries: next }))) return "This demo is full (6 photos, 80 contributions). Remove an older contribution first.";
+        if (!decodeSocial(JSON.stringify({ version: 1, entries: next }))) return "You’ve reached the storage limit. Remove an older post to make space.";
       }
       localStorage.setItem(socialStorageKey, JSON.stringify({ version: 1, entries: next }));
       window.dispatchEvent(new Event(changed));

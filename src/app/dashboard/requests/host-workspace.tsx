@@ -35,7 +35,7 @@ export function HostWorkspace({ tripId }: { tripId: string }) {
   if (!listing || state.account !== listing.trip.hostId) {
     return <div className={site.container + " " + site.demoPanel}>
       <h1>Host Workspace</h1>
-      <p>{!ready ? "Loading trip..." : listing ? "Switch to " + listing.host.displayName + " to manage this trip." : "This trip is unavailable in this browser."}</p>
+      <p>{!ready ? "Loading trip..." : listing ? "Switch to " + listing.host.displayName + " to manage this trip." : "This trip is unavailable."}</p>
       <Link className={site.buttonOutline} href="/dashboard?tab=hosting">Back to Hosting</Link>
     </div>;
   }
@@ -48,7 +48,7 @@ export function HostWorkspace({ tripId }: { tripId: string }) {
 }
 
 function HostInbox({ listing, requests, account }: { listing: TripListing; requests: readonly HostRequest[]; account: string }) {
-  const { trip, host, photo, date, local, cancelled } = listing;
+  const { trip, host, photo, date, cancelled } = listing;
   const [notice, setNotice] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [reviewing, setReviewing] = useState<HostRequest>();
@@ -94,7 +94,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
             sizes="(min-width: 1264px) 505px, (min-width: 900px) 44vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" />
         </div>
         <div className={styles.tripIdentity}>
-          <p className={styles.eyebrow}>Host workspace · {cancelled ? "Cancelled" : local ? "Published trip" : "Sample trip"}</p>
+          <p className={styles.eyebrow}>Host workspace{cancelled && " · Cancelled"}</p>
           <h1 id="host-trip-title">{trip.title}</h1>
           <ul className={styles.tripFacts}>
             <li><MapPin size={17} aria-hidden="true" />{trip.destination}</li>
@@ -113,7 +113,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
       <div className={styles.layout}>
         <section className={styles.inbox} aria-labelledby="host-inbox-title">
           <h2 id="host-inbox-title" ref={requestHeading} tabIndex={-1}>Join requests</h2>
-          <p className={styles.lead}>Review requests. Your decisions stay in this browser.</p>
+          <p className={styles.lead}>Review who would like to join your trip.</p>
           <div className={styles.filters} role="group" aria-label="Filter join requests">
             {filters.map((item) => (
               <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>
@@ -162,7 +162,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
                 );
               })}
             </ul>
-          ) : <p className={styles.empty}>No {filter === "all" ? "" : filter + " "}sample requests yet.</p>}
+          ) : <p className={styles.empty}>No {filter === "all" ? "" : filter + " "}requests yet.</p>}
         </section>
 
         <div className={styles.rail}>
@@ -197,7 +197,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
               <ProfileAvatar name={reviewing.traveller.displayName} tone={reviewing.traveller.avatarTone} className={styles.avatar} />
               <div>
                 <p>{profileTypeLabels[reviewing.traveller.group]} · {participantLabel(reviewing.partySize)} requested</p>
-                {reviewing.traveller.homeCity && <p>{reviewing.traveller.homeCity} · Sample traveller profile</p>}
+                {reviewing.traveller.homeCity && <p>{reviewing.traveller.homeCity}</p>}
               </div>
             </div>
             <p>{reviewing.traveller.bio}</p>

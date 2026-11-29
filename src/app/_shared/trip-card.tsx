@@ -83,7 +83,7 @@ export function TripCard({ listing, showTravelDetails = false, eagerImage = fals
           {showTravelDetails && <div><dt>Open to</dt><dd>{welcomeGroups}</dd></div>}
         </dl>
         <p>{host.bio}</p>
-        <p className={styles.previewNote}>Free to join. Requests and host decisions stay in this browser.</p>
+        <p className={styles.previewNote}>Free to join.</p>
         <div className={styles.dialogActions}>
           <Link className={styles.buttonPrimary} href={tripHref(trip.slug)} onNavigate={() => rememberTripOpening(trip.slug)}>
             View trip details

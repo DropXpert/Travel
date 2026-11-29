@@ -136,7 +136,7 @@ export function TravellerOnboarding({ options, preselected }: {
       <div className={styles.progress}>
         <div className={styles.progressText}>
           <span>Your travel style</span>
-          <span>{complete ? "Preview complete" : `Step ${step + 1} of ${steps.length}`}</span>
+          <span>{complete ? "Complete" : `Step ${step + 1} of ${steps.length}`}</span>
         </div>
         <div className={styles.segments} role="progressbar" aria-label="Onboarding progress" aria-valuemin={0}
           aria-valuemax={steps.length} aria-valuenow={Math.min(step + 1, steps.length)}
@@ -252,7 +252,6 @@ export function TravellerOnboarding({ options, preselected }: {
         </form>
       )}
 
-      {complete && <p className={styles.demoNote}>These choices clear when you leave or refresh. This flow creates no account.</p>}
 
       <div className={styles.actionBar}>
         <div className={styles.actions}>

@@ -23,7 +23,7 @@ export function TripDetails({ slug }: { slug: string }) {
   const listing = listings.find(({ trip }) => trip.slug === slug);
   if (!listing) return <div className={site.container + " " + site.demoPanel}>
     <h1>{ready ? "Trip unavailable" : "Loading trip..."}</h1>
-    <p>{ready && "This listing may be on another browser or have been reset."}</p>
+    <p>{ready && "This listing is no longer available here."}</p>
     <Link className={site.buttonOutline} href="/explore">Explore trips</Link>
   </div>;
 
@@ -174,7 +174,7 @@ export function TripDetails({ slug }: { slug: string }) {
             <div><dt>Departing from</dt><dd>{trip.departureCity}</dd></div>
           </dl>
           {action}
-          {!cancelled && <p className={styles.panelNote}>{requestUnavailable || "Requests and decisions stay in this browser."}</p>}
+          {!cancelled && requestUnavailable && <p className={styles.panelNote}>{requestUnavailable}</p>}
           {!cancelled && owner && local && <Link className={site.buttonOutline} href={"/trips/new?edit=" + trip.slug}>Edit trip</Link>}
         </aside>
       </div>

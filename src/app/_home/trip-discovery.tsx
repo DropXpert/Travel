@@ -51,7 +51,7 @@ export function TripDiscovery() {
       </div>
       <p className="sr-only" role="status">{feedback}</p>
       <ul className={styles.feed}>
-        {matching.map(({ trip, host, photo, date, local }) => {
+        {matching.map(({ trip, host, photo, date }) => {
           const name = tripHostName(trip, host);
           const spots = availableSpots(trip);
           const owner = trip.hostId === state.account;
@@ -62,7 +62,7 @@ export function TripDiscovery() {
               <article className={styles.feedCard}>
                 <header className={styles.host}>
                   <span className={site.avatar} data-group={host.group} aria-hidden="true">{travellerInitials(name)}</span>
-                  <div><strong>{name}</strong><small>{profileTypeLabels[host.group]} · {host.homeCity}{local && " · Local trip"}</small></div>
+                  <div><strong>{name}</strong><small>{profileTypeLabels[host.group]} · {host.homeCity}</small></div>
                   <button type="button" className={styles.save} aria-label={"Save " + trip.title} aria-pressed={saved.includes(trip.id)} onClick={() => toggleSaved(trip.id)}>
                     <Bookmark size={19} fill={saved.includes(trip.id) ? "currentColor" : "none"} aria-hidden="true" />
                   </button>

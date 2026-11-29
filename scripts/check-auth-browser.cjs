@@ -24,7 +24,7 @@ async function main() {
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   page.on("request", request => requests.push({ url: request.url(), data: request.postData() || "" }));
-  const returnTo = "/explore?group=family#trips";
+  const returnTo = "/app?traveller=family#trips";
   async function visit(route) {
     if (engine === "webkit" && page.url().startsWith(base)) await page.waitForLoadState("networkidle");
     const response = await page.goto(base + route);
@@ -76,12 +76,12 @@ async function main() {
           assert.equal(new URL(await link.getAttribute("href"), base).searchParams.get("returnTo"), returnTo);
         }
         await page.getByRole("button", { name: "Continue with Google", exact: true }).click();
-        await page.getByRole("heading", { name: "Google sign-in, explained.", exact: true }).waitFor();
+        await page.getByRole("heading", { name: "Google sign-in is unavailable.", exact: true }).waitFor();
         assert.ok(await page.locator("#auth-title").evaluate(el => el === document.activeElement));
-        assert.match(await page.locator("main").innerText(), /not connected.*not signed in/s);
+        assert.equal(await page.getByRole("link", { name: "Continue browsing" }).getAttribute("href"), returnTo);
         assert.equal(context.pages().length, 1, "no OAuth popup");
         assert.equal(await page.locator("input").count(), 0, "no email, password or fake OTP fields");
-        assert.equal(new URL(await page.getByRole("link", { name: "Try travel preferences" }).getAttribute("href"), base).searchParams.get("returnTo"), returnTo);
+        assert.equal(new URL(await page.getByRole("link", { name: "Set travel preferences" }).getAttribute("href"), base).searchParams.get("returnTo"), returnTo);
         await layout(mode + " Google explanation");
         await page.getByRole("button", { name: "Back to sign-in" }).click();
         assert.ok(await page.getByRole("button", { name: "Continue with Google", exact: true }).evaluate(el => el === document.activeElement));
@@ -103,13 +103,12 @@ async function main() {
     await visit("/sign-in?returnTo=https%3A%2F%2Fexample.com");
     assert.equal(await page.getByRole("link", { name: "Back to Share Yarana", exact: true }).getAttribute("href"), "/");
     await page.getByRole("button", { name: "Continue with Google", exact: true }).click();
-    await page.getByRole("link", { name: "Try travel preferences" }).click();
+    await page.getByRole("link", { name: "Set travel preferences" }).click();
     await page.getByRole("heading", { name: /find your kind of adventure/ }).waitFor();
     assert.equal(await page.getByRole("radio").count(), 3, "solo, couple and family onboarding stays available");
     assert.deepEqual(await storage(), before);
     assert.deepEqual(await context.cookies(), [], "no authentication cookies");
     await visit("/trips/new");
-    await page.getByText("Before accepting a request, confirm the traveller's identity. Review their profile and speak with them first.", { exact: true }).waitFor();
     await visit("/trips/lake-pichola-weekend");
     await page.getByRole("button", { name: "Request to Join", exact: true }).click();
     await page.locator("#join-trip").getByText("Get to know the host and agree on the plan before travelling together.", { exact: true }).waitFor();

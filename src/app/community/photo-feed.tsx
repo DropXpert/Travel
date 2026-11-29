@@ -23,7 +23,7 @@ export async function preparePhoto(file: File) {
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
     const context = canvas.getContext("2d");
-    if (!context) throw new Error("Photo preview isn't supported in this browser.");
+    if (!context) throw new Error("Photo previews are unavailable.");
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
@@ -66,15 +66,15 @@ function PhotoFeedForTraveller({ account, ready }: { account: string; ready: boo
     setBusy(false);
     if (result) { setError(result); return; }
     dialog.current?.close();
-    setNotice("Photo added to this browser's community feed. It is not online.");
+    setNotice("Photo added.");
   }
 
   return <section id="traveller-photos" className={site.container + " " + styles.section} aria-labelledby="photo-feed-title">
     <div className={styles.heading}>
-      <div><h2 id="photo-feed-title">From your travels</h2><p className={styles.note}>A place for your photos and little stories. Public-feed preview, visible only in this browser.</p></div>
+      <div><h2 id="photo-feed-title">From your travels</h2><p className={styles.note}>Photos and stories from your trips.</p></div>
       <button className={site.buttonOutline} disabled={!ready || damaged} onClick={() => { clear(); dialog.current?.showModal(); }}><Camera size={18} aria-hidden="true" />Share a photo</button>
     </div>
-    {damaged && <p role="alert">Saved posts could not be read. Use Reset Demo Data in Switch Traveller to start again.</p>}
+    {damaged && <p role="alert">Saved posts could not be loaded. Use Reset activity in Switch Traveller to start again.</p>}
     <p role="status" className={styles.status}>{notice}</p>
     {!posts.length && !damaged && <p className={styles.empty}>A trail view, a chai stop, a favourite moment. Add the first photo.</p>}
     <ul className={styles.feed}>
@@ -83,7 +83,7 @@ function PhotoFeedForTraveller({ account, ready }: { account: string; ready: boo
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.photo} src={post.image} alt={post.caption} width={1200} height={900} loading="lazy" />
         <div className={styles.body}>
-          <div className={styles.author}><strong>{demoProfileFor(post.author).displayName}</strong><span>Local post</span></div>
+          <div className={styles.author}><strong>{demoProfileFor(post.author).displayName}</strong></div>
           <p>{post.caption}</p>
           {post.author === account && <button className={site.buttonText} onClick={async () => {
             const result = await updateSocial({ remove: post.id }, account);
@@ -93,7 +93,7 @@ function PhotoFeedForTraveller({ account, ready }: { account: string; ready: boo
       </li>)}
     </ul>
     <Dialog id="share-photo" title="Share a travel photo" dialogRef={dialog} onClose={clear}>
-      <p>Preview a public post as {demoProfileFor(account).displayName}. For now, it stays in this browser. Nothing is uploaded.</p>
+      <p>Add a photo as {demoProfileFor(account).displayName}. Photos are saved on this device.</p>
       <form ref={form} className={styles.form} onSubmit={publish}>
         <label>Choose photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={async event => {
           const file = event.currentTarget.files?.[0];
@@ -114,7 +114,7 @@ function PhotoFeedForTraveller({ account, ready }: { account: string; ready: boo
         <label>Caption<textarea required maxLength={400} rows={3} value={caption} onChange={e => setCaption(e.target.value)} placeholder="Where did this little adventure take you?" /></label>
         <label className={styles.consent}><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} />I have permission to share this photo and from anyone shown in it.</label>
         {error && <p role="alert">{error}</p>}
-        <div className={styles.actions}><button className={site.buttonPrimary} disabled={!image || !caption.trim() || !consent || busy}>{busy ? "Preparing photo..." : "Post photo locally"}</button>
+        <div className={styles.actions}><button className={site.buttonPrimary} disabled={!image || !caption.trim() || !consent || busy}>{busy ? "Preparing photo..." : "Add photo"}</button>
           <button type="button" className={site.buttonOutline} onClick={() => dialog.current?.close()}>Cancel</button></div>
       </form>
     </Dialog>

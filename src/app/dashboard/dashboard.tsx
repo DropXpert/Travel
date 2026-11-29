@@ -155,7 +155,6 @@ function SavedTrips({ emptyPhoto }: { emptyPhoto: Photo }) {
     <>
       <div className={styles.savedHeading}>
         <h2>Saved adventures</h2>
-        <p>Saved trips stay on this device.</p>
       </div>
       <p className={styles.notice} role="status">{notice}</p>
       {saved.length ? (

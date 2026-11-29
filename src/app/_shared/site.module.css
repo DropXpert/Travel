@@ -42,14 +42,6 @@ html:has(.site dialog[open]) { overflow: hidden; }
 .skipLink:focus { transform: none; }
 
 .header { border-bottom: 1px solid var(--color-divider); }
-.homeSite > .header {
-  position: absolute;
-  z-index: 4;
-  inset: env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left);
-  border-bottom-color: #b3e5d62e;
-  background: linear-gradient(180deg, #090e0ed9, #090e0e73);
-}
-.homeSite .header :is(.desktopNav a, .buttonText) { color: var(--color-ink); }
 
 .headerInner {
   @apply flex items-center justify-between;

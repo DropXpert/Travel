@@ -163,7 +163,6 @@ export function ProfileEditor({ initial, covers, tones }: {
       <Dialog id="edit-profile" title="Edit your profile" className={styles.editorDialog} dialogRef={editor}>
         <form ref={form} className={styles.editForm} onSubmit={save} noValidate>
           <div className={styles.editFields} ref={fields}>
-            <p>Changes stay on this device.</p>
             <div className={styles.fieldPair}>
               <div className={styles.field}>
                 <label htmlFor="profile-display-name">Display name</label>
@@ -217,7 +216,7 @@ export function ProfileEditor({ initial, covers, tones }: {
             <details className={styles.appearance}>
               <summary>Cover and avatar</summary>
               <fieldset className={styles.choiceField}>
-                <legend>Sample cover photo</legend>
+                <legend>Cover photo</legend>
                 <div className={styles.coverChoices}>
                   <label>
                     <input type="radio" name="cover" value="" checked={!draft.cover} onChange={() => update({ cover: undefined })} />
@@ -256,7 +255,7 @@ export function ProfileEditor({ initial, covers, tones }: {
         </form>
       </Dialog>
       <Dialog id="reset-profile" title="Reset profile?" dialogRef={reset}>
-        <p>This restores the sample profile and clears its saved edits on this device.</p>
+        <p>This restores your original profile and clears your edits on this device.</p>
         <div className={site.dialogActions}>
           <form method="dialog"><button type="submit" className={site.buttonOutline}>Keep profile</button></form>
           <form onSubmit={resetProfile}><button type="submit" className={styles.resetConfirm}>Reset profile</button></form>

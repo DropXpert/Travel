@@ -33,17 +33,9 @@ export function AuthEntry({ mode, returnTo }: { mode: AuthMode; returnTo: string
       </nav>
       {explanation ? (
         <div className={styles.confirmation}>
-          <h1 ref={heading} id="auth-title" tabIndex={-1}>Google sign-in, explained.</h1>
-          <p className={styles.demoNote}>Google sign-in is not connected in this browser walkthrough. No Google account has been accessed, and you are not signed in.</p>
-          <ol className={styles.flowSteps}>
-            <li>Choose your Google account on Google&apos;s secure sign-in screen.</li>
-            <li>Return to Share Yarana and complete your traveller profile.</li>
-            <li>Find trips, request to join or share your own plan.</li>
-          </ol>
-          <p className={styles.demoNote}>Share Yarana does not verify identities. Get to know travellers before accepting requests.</p>
-          <Link href="/verification" className={styles.textLink}>Travel safety guidance</Link>
-          <Link href={onboardingHref(returnTo)} className={site.buttonPrimary + " " + styles.fullButton}>Try travel preferences</Link>
-          <p className={styles.demoNote}>You can explore the local walkthrough without creating an account.</p>
+          <h1 ref={heading} id="auth-title" tabIndex={-1}>Google sign-in is unavailable.</h1>
+          <Link href={returnTo} className={site.buttonPrimary + " " + styles.fullButton}>Continue browsing</Link>
+          <Link href={onboardingHref(returnTo)} className={styles.textLink}>Set travel preferences</Link>
           <button type="button" className={site.buttonOutline + " " + styles.fullButton} onClick={() => changeStep(false)}>Back to sign-in</button>
         </div>
       ) : (
@@ -52,13 +44,12 @@ export function AuthEntry({ mode, returnTo }: { mode: AuthMode; returnTo: string
             <h1 id="auth-title">{mode === "signup" ? "Join Share Yarana" : "Welcome back"}<span>.</span></h1>
             <p>{mode === "signup" ? "Find travel companions, join trips or share a plan of your own. It’s free." : "Pick up where you left off."}</p>
           </div>
-          <div className={styles.methods} role="group" aria-label="Sign-in methods" aria-describedby="auth-demo-note">
+          <div className={styles.methods} role="group" aria-label="Sign-in methods">
             <button ref={googleButton} type="button" className={styles.methodButton + " " + styles.googleButton} onClick={() => changeStep(true)}>
               <Image src="/brand/google-g.png" width={200} height={204} alt="" unoptimized />
               <span>Continue with Google</span>
             </button>
           </div>
-          <p className={styles.demoNote} id="auth-demo-note">This is a demo. Google sign-in isn’t connected here.</p>
         </>
       )}
     </section>

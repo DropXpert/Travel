@@ -4,7 +4,7 @@ import { HostWorkspace } from "./host-workspace";
 
 export const metadata: Metadata = {
   title: "Host workspace",
-  description: "Try reviewing fictional join requests and managing places for a sample Share Yarana trip.",
+  description: "Review join requests and manage available spots for your trip.",
 };
 
 export default async function HostWorkspacePage({ searchParams }: { searchParams: Promise<{ trip?: string | string[] }> }) {

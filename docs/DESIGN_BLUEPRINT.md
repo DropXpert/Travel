@@ -68,7 +68,8 @@ Use `next/image` with accurate `sizes`, intrinsic dimensions or a reserved aspec
 
 | Route | Purpose | Intended access |
 | --- | --- | --- |
-| `/` | Introduce the community with an authentic trip photo and an Explore trips action | Public |
+| `/` | Standalone public landing page with trip photography, destinations and a guide to travelling together | Public |
+| `/app` | Trip feed with traveller filters, saved trips and the app navigation | Public |
 | `/explore` | Browse and filter community trips | Public |
 | `/trips/[slug]` | Review trip details, host and availability, then request to join | Public detail and local demo join request |
 | `/trips/new` | Draft, preview, publish and edit a local demo trip | Public demo |
@@ -95,7 +96,7 @@ The landing page gives public entry points into Explore and Community. Dashboard
 
 - Use five labelled links in the mobile bottom bar, in order from left to right. **Explore**, **Community**, **Create**, **My trips** and **Profile**. Give Create the central position. Give each destination at least a 44px hit area, with a 60px base bar height plus the bottom inset.
 - At 1024px, render the same destinations in the header. Put Explore and Community in the main link group, give Create a clear action treatment, and keep My trips and Profile visible near the account area.
-- Use a nav landmark and `aria-current="page"` on the exact current link. Indicate the parent destination visually on trip details, traveller details and requests. Landing and authentication screens use a compact header.
+- Use a nav landmark and `aria-current="page"` on the exact current link. Indicate the parent destination visually on trip details, traveller details and requests. The landing page has a separate header and opens the app only when a visitor follows a link. App branding links back to `/app`.
 - On mobile details, the sticky request CTA takes the bottom slot while an in-flow back link returns to the results. On create and edit screens, reserve the bottom slot for the form’s primary action and provide a labelled back or cancel action.
 - Apply `env(safe-area-inset-bottom)` to bottom bars and sheets, and the top and side insets where the layout reaches a device edge. Add content padding and scroll padding so the last result and focused controls clear the bar. Allow sheets to scroll within the dynamic viewport.
 - Keep filter state in Explore’s URL and preserve the filters and scroll position when returning from a trip. When sign-in becomes available, preserve the user’s intended destination and resume the action after sign-in.
@@ -167,6 +168,6 @@ Action labels stay short: Publish Trip, Switch Traveller, Send request and Save 
 
 `/sign-in` and `/sign-in?mode=signup` expose only Continue with Google. Phone number entry, SMS/OTP explanations and animations, and phone-verification badges and participation gates are removed. There is no email/password login. Existing onboarding still offers solo, couple and family preferences; safe return URLs and existing browser data remain intact.
 
-Google opens an honest explanation and never simulates sign-in in this frontend demo. Real authentication is separate backend work. Hosts review requests and see the identity caution before acceptance. Planned Google login establishes account access, not verified identity or guaranteed safety. The browser-local demo remains open with fictional accounts and no phone-number requirement.
+When Google sign-in is unavailable, the account screen displays that status and lets visitors continue browsing. Real authentication is separate backend work. Hosts review requests and see the identity caution before acceptance. Planned Google login establishes account access, not verified identity or guaranteed safety. The browser-local demo remains open with fictional accounts and no phone-number requirement.
 
 The Google control keeps Google's supplied full-colour G and locally served Google Sans Medium font limited to that button. Existing Nunito headings, compact spacing, teal/coral colours and local fonts remain in place. See [Google branding guidance](https://developers.google.com/identity/branding-guidelines) for asset requirements. Earlier auth reports describe superseded Phone UI.

@@ -51,28 +51,28 @@ function LocationSharing({ tripId, account }: { tripId: string; account: string 
     setSaving(false);
     if (result) { setError(result); return; }
     dialog.current?.close();
-    setNotice("Location added to this browser's chat. No live tracking or message was sent.");
+    setNotice("Location saved on this device.");
   }
   return <>
     <ul aria-label="Shared locations">{locations.map(location => {
       const query = location.latitude === undefined ? location.name : location.latitude + "," + location.longitude;
       return <li key={location.id} className={styles.location}>
-        <div className={styles.author}><strong>{demoProfileFor(location.author).displayName}</strong><span>Location · Local only</span></div>
+        <div className={styles.author}><strong>{demoProfileFor(location.author).displayName}</strong><span>Location</span></div>
         <p>{location.name}</p>
         <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query)} target="_blank" rel="noreferrer">Open in Google Maps (new tab)</a>
         {location.author === account && <button className={site.buttonText} onClick={async () => setNotice(await updateSocial({ remove: location.id }, account) || "Location removed.")}>Remove location</button>}
       </li>;
     })}</ul>
     <button className={site.buttonOutline} disabled={damaged} onClick={() => { clear(); dialog.current?.showModal(); }}><MapPin size={18} aria-hidden="true" />Share location</button>
-    {damaged && <p role="alert">Shared locations could not be read. Use Reset Demo Data to start again.</p>}
+    {damaged && <p role="alert">Saved locations could not be loaded. Use Reset activity to start again.</p>}
     <p role="status" className={styles.status}>{notice}</p>
     <Dialog id="chat-location" title="Share a meeting point" dialogRef={dialog} onClose={clear}>
-      <p>Add a place or use your current location. Preview it before saving to this browser&apos;s group chat. This is a one-time location, never live tracking.</p>
+      <p>Add a place or use your current location to save a pin on this device.</p>
       <form className={styles.form} onSubmit={share}>
         <button type="button" className={site.buttonOutline} disabled={locating || saving} onClick={locate}>{locating ? "Finding location..." : "Use current location"}</button>
         <label>Place or meeting point<input required maxLength={120} value={name} onChange={e => { attempt.current++; setLocating(false); setName(e.target.value); setPoint(undefined); }} placeholder="e.g. Sinhagad base village car park" /></label>
-        {point && <p className={styles.note}>Coordinates: {point.latitude}, {point.longitude}. Adding this pin saves your location on this device until you remove it or reset demo data.</p>}
-        <p className={styles.note}>Opening a saved pin in Google Maps shares that place with Google. No map is loaded automatically.</p>
+        {point && <p className={styles.note}>Coordinates: {point.latitude}, {point.longitude}.</p>}
+        <p className={styles.note}>Opening a pin in Google Maps shares that location with Google.</p>
         {error && <p role="alert">{error}</p>}
         <div className={styles.actions}><button className={site.buttonPrimary} disabled={!name.trim() || locating || saving}>{saving ? "Adding..." : "Add location to chat"}</button><button type="button" className={site.buttonOutline} onClick={() => dialog.current?.close()}>Cancel</button></div>
       </form>

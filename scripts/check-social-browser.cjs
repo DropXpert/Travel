@@ -88,9 +88,9 @@ async function main() {
     await page.getByLabel("Choose photo").setInputFiles(path.resolve("public/travel/coorg.webp"));
     await page.getByAltText("Your selected photo", { exact: true }).waitFor();
     await page.getByLabel("Caption", { exact: true }).fill("A quiet morning with the crew");
-    assert.equal(await page.getByRole("button", { name: "Post photo locally" }).isDisabled(), true);
+    assert.equal(await page.getByRole("button", { name: "Add photo" }).isDisabled(), true);
     await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Post photo locally" }).click();
+    await page.getByRole("button", { name: "Add photo" }).click();
     await page.getByRole("status").getByText(/Photo added/).waitFor();
     await page.reload();
     const feed = page.getByRole("region", { name: "From your travels" });
@@ -104,6 +104,7 @@ async function main() {
     await switchTo("traveller-meera");
     await visit("/dashboard/requests?trip=trip-sinhagad");
     await page.getByRole("button", { name: "Accept request from Kavya & Dev", exact: true }).click();
+    await page.getByRole("dialog").getByText(/confirm the traveller.s identity/i).waitFor();
     await page.getByRole("button", { name: "Confirm acceptance", exact: true }).click();
     await page.getByText("Accepted the request.", { exact: true }).waitFor();
     await switchTo("traveller-kavya-dev");
@@ -117,11 +118,11 @@ async function main() {
       if (width === 1440) break;
       await page.locator("#trip-feedback").getByRole("button", { name: "Cancel" }).click();
     }
-    await page.getByRole("button", { name: "Save feedback locally" }).click();
+    await page.getByRole("button", { name: "Save feedback" }).click();
     await page.getByRole("status").getByText(/Trip feedback saved/).waitFor();
     await page.getByRole("button", { name: "Edit feedback" }).click();
     await page.getByLabel("Your rating").selectOption("4");
-    await page.getByRole("button", { name: "Save feedback locally" }).click();
+    await page.getByRole("button", { name: "Save feedback" }).click();
     const reviewSection = page.getByRole("region", { name: "Traveller feedback" });
     await reviewSection.getByLabel("4 out of 5 stars").waitFor();
     assert.equal(await reviewSection.locator("li").count(), 1);
@@ -132,9 +133,9 @@ async function main() {
     await reviewSection.locator("li").getByText("Clear meeting plan and friendly group").waitFor({ state: "detached" });
     await tab.close();
     await page.getByRole("button", { name: /^Switch Traveller/ }).click();
-    await page.getByRole("button", { name: "Reset Demo Data", exact: true }).click();
+    await page.getByRole("button", { name: "Reset activity", exact: true }).click();
     await page.getByRole("button", { name: "Confirm reset", exact: true }).click();
-    await page.getByText("Demo data reset.", { exact: true }).waitFor();
+    await page.getByText("Activity reset.", { exact: true }).waitFor();
     assert.equal(await page.evaluate(key => localStorage.getItem(key), key), null);
     assert.equal(await page.evaluate(() => localStorage.getItem("sidetrail-trip-draft-v1")), '{"title":"Protected draft"}');
     assert.equal(await page.evaluate(() => localStorage.getItem("sidetrail-saved-trip-ids-v1")), '["trip-coorg"]');
