@@ -19,7 +19,7 @@ const googleSans = localFont({
 
 export const metadata: Metadata = {
   title: "Sign In and Sign Up",
-  description: "Explore Share Yarana’s Google and Phone sign-in walkthrough. No account is created or verified.",
+  description: "Explore Share Yarana’s Google sign-in walkthrough. No account is created or verified.",
 };
 
 export default async function SignInPage({ searchParams }: {

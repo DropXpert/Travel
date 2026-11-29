@@ -108,47 +108,13 @@
 .form { gap: .8rem; }
 .field { gap: .3rem; }
 .field label { font-size: var(--text-label); font-weight: 730; }
-.field > input, .mobileInput {
-  width: 100%;
-  min-width: 0;
-  min-height: var(--spacing-touch);
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}
-.field > input { padding: .6rem .75rem; }
-.mobileInput { display: flex; align-items: center; }
-.mobileInput > span {
-  flex: none;
-  padding-inline: .75rem;
-  border-inline-end: 1px solid var(--color-divider);
-  color: var(--color-ink);
-  font-size: var(--text-label);
-  font-weight: 720;
-}
-.mobileInput input {
-  flex: 1;
-  min-width: 0;
-  min-height: var(--spacing-touch);
-  padding: .55rem .65rem;
-  border-radius: var(--radius-control);
-}
-.field input::placeholder { color: var(--color-ink-muted); opacity: 1; }
-.field > input[aria-invalid="true"], .mobileInput:has(input[aria-invalid="true"]) { border-color: var(--color-danger); }
+.field > input, .field input::placeholder { color: var(--color-ink-muted); opacity: 1; }
+.field > input[aria-invalid="true"] { border-color: var(--color-danger); }
 .error { color: var(--color-danger); font-size: var(--text-label); font-weight: 650; }
 
 .fullButton { width: 100%; cursor: pointer; }
 .form .fullButton { margin-block-start: .12rem; }
 .confirmation { display: grid; align-content: start; justify-items: start; gap: .65rem; margin-block-start: .35rem; }
-.previewIcon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-control);
-  background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
-}
 .confirmation .fullButton { margin-block-start: .35rem; }
 
 @media (width >= 640px) {
@@ -201,50 +167,11 @@
 .methodButton > span { flex: 1; text-align: center; padding-inline-end: 30px; }
 .googleButton { font-family: var(--font-google-sans), var(--font-sans); }
 .googleButton img { width: 20px; height: auto; }
-.phoneButton > svg { color: var(--color-teal-dark); }
 .flowSteps { display: grid; gap: .65rem; padding-inline-start: 1.25rem; list-style: decimal; color: var(--color-ink-muted); }
 .flowSteps li::marker { color: var(--color-teal-dark); font-weight: 700; }
 .panel { overflow-wrap: anywhere; }
-.otpPreview { min-width: 0; width: 100%; margin-block: .35rem; }
-.otpPreview legend { font: 800 var(--text-card-title)/1.3 var(--font-display); }
-.otpDigits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: .9rem; }
-.otpDigits input {
-  min-width: 0;
-  width: 100%;
-  height: 56px;
-  border: 1px solid var(--color-control-border);
-  border-radius: .65rem;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: 800 1.5rem/1 var(--font-display);
-  text-align: center;
-  caret-color: var(--color-teal-dark);
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-.otpDigits input[data-filled] { background: var(--color-teal-soft); border-color: var(--color-teal-dark); animation: digitIn 180ms ease-out; }
-.otpDigits input:focus { outline: 2px solid var(--color-teal-dark); outline-offset: 2px; box-shadow: 0 0 0 4px var(--color-teal-soft); }
-.otpProgress { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: .7rem; }
-.otpProgress span { height: 3px; border-radius: 2px; background: var(--color-divider); transition: background-color 180ms ease; }
-.otpProgress span[data-filled] { background: var(--color-coral); }
-.otpFooter { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; min-height: 5.25rem; }
-.otpStatus { flex: 1; min-width: 0; }
-.otpSuccess { display: flex; align-items: center; gap: .55rem; animation: successReveal 260ms ease-out both; }
-.otpSuccess svg { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--color-teal-soft); color: var(--color-teal-dark); animation: successGlow 650ms ease-out both; }
-.otpSuccess circle, .otpSuccess path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-.successRing { transform: rotate(-90deg); transform-origin: center; animation: successDraw 400ms ease-out both; }
-.successCheck { animation: successDraw 260ms 220ms ease-out both; }
-.otpSuccess p { min-width: 0; margin: 0; }
-.otpSuccess strong { display: block; color: var(--color-teal-dark); font-size: var(--text-label); }
-.otpSuccess span { display: block; margin-top: .15rem; color: var(--color-ink-muted); font-size: var(--text-small); line-height: 1.4; }
-.otpFooter button { flex: none; padding-inline: .3rem; color: var(--color-teal-dark); }
-@keyframes digitIn { from { transform: translateY(3px); opacity: .65; } to { transform: translateY(0); opacity: 1; } }
-@keyframes successReveal { from { transform: translateY(5px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes successDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes successGlow { from { box-shadow: 0 0 0 0 #168b8030; } to { box-shadow: 0 0 0 9px #168b8000; } }
-@media (prefers-reduced-motion: reduce) {
-  .otpDigits input, .otpDigits input[data-filled], .otpProgress span { animation: none; transition: none; }
-  .otpSuccess, .otpSuccess svg, .successRing, .successCheck { animation: none; }
-}
+.field > select, .field > textarea { width: 100%; min-height: 44px; padding: .6rem .75rem; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-ink); font-size: 1rem; }
+.methodButton:disabled { opacity: .65; cursor: not-allowed; }
 @media (hover: hover) {
   .methodButton:hover { background: #f8faff; }
 }

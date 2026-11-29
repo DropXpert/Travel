@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CalendarDays, Camera, Footprints, IdCard, Leaf, MapPin, Mountain, Phone, Route, Shield, TentTree,
+  CalendarDays, Camera, Footprints, Leaf, MapPin, Mountain, Route, Shield, TentTree,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -127,15 +127,8 @@ export function ProfileView({ profile, cover, hostedTrips = [], own = false, act
 
         <section className={styles.trust} aria-labelledby="trust-title">
           <h2 id="trust-title"><Shield size={21} aria-hidden="true" />Trust &amp; guidelines</h2>
-          <dl>
-            <div><dt><Phone size={16} aria-hidden="true" />Phone verification</dt><dd>Concept only</dd></div>
-            {!own && <div><dt><IdCard size={16} aria-hidden="true" />Identity verification</dt><dd>Concept only</dd></div>}
-          </dl>
           {own && (
-            <>
-              <p className={styles.verificationStatus}><IdCard size={16} aria-hidden="true" />Identity verification preview</p>
-              <Link href="/verification" className={site.verificationLink}>Learn about verification</Link>
-            </>
+            <Link href="/verification" className={site.verificationLink}>Travel safety guidance</Link>
           )}
           <details>
             <summary>Community guidelines</summary>

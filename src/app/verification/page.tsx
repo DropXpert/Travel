@@ -4,25 +4,18 @@ import {
 import { publicPageMetadata } from "../_shared/public-metadata";
 import { SiteShell } from "../_shared/site-shell";
 import site from "../_shared/site.module.css";
-import { VerificationMethods } from "./verification-methods";
 import styles from "./verification.module.css";
 
 export const metadata = publicPageMetadata(
-  "Traveller Verification & Safety",
-  "Understand required phone verification, separate government ID checks and travel safety on Share Yarana.",
+  "Traveller Safety",
+  "Get to know fellow travellers before accepting a request on Share Yarana.",
   "/verification",
 );
 
-const benefits = [
-  "Reduce impersonation and fake profiles.",
-  "Help hosts know whether an identity check was completed.",
-  "Support a travel community where people are accountable for how they behave.",
-];
-
 const privacy = [
-  "Keep identity documents away from hosts and keep government ID numbers out of public view.",
-  "Show only the verification status people need to make a decision.",
-  "Use a suitable provider for sensitive checks and explain consent, retention and deletion before asking for information.",
+  "Do not upload or exchange identity documents through Share Yarana.",
+  "Keep phone numbers, addresses and family details out of public posts.",
+  "Never share an OTP or password with another traveller.",
 ];
 
 const safetyTips = [
@@ -34,17 +27,13 @@ const safetyTips = [
   { title: "Report inappropriate behaviour", text: "Flag harassment, impersonation or unsafe conduct through the platform’s reporting tools when available.", icon: Flag },
 ] as const;
 
-export default async function VerificationPage({ searchParams }: {
-  searchParams: Promise<{ method?: string | string[] }>;
-}) {
-  const { method } = await searchParams;
-
+export default function VerificationPage() {
   return (
     <SiteShell isVerification>
       <div className={site.container + " " + styles.page}>
         <header className={styles.intro}>
           <div>
-            <p className={styles.eyebrow}>Traveller verification &amp; safety</p>
+            <p className={styles.eyebrow}>Traveller safety</p>
             <h1>Good adventures start with <span>trust.</span></h1>
             <p className={styles.lead}>Before you travel together, we want everyone to feel a little more comfortable knowing who’s joining.</p>
           </div>
@@ -52,37 +41,24 @@ export default async function VerificationPage({ searchParams }: {
             <span className={styles.shield}><Shield size={29} strokeWidth={1.7} aria-hidden="true" /></span>
             <div>
               <h2>Explore freely</h2>
-              <p>Anyone can browse trips. Real participation will require phone verification and a separate government ID check. These checks are not active in the local demo.</p>
+              <p>Anyone can browse trips. Use Google to sign in when live accounts are enabled. The browser demo stays open.</p>
             </div>
           </div>
         </header>
 
-        <section className={styles.requirements} aria-label="Verification requirements">
+        <section className={styles.requirements} aria-label="Host safety guidance">
           <div>
-            <h2>Phone Verification <span>Required</span></h2>
-            <p>After Google sign-in, browse freely. Before requesting to join or creating a real trip, verify your phone by SMS OTP.</p>
-            <p>With Phone sign-in, the SMS check comes before signing in and browsing.</p>
-          </div>
-          <div>
-            <h2>Government ID Verification <span>Separate requirement</span></h2>
-            <p>Phone OTP confirms control of a number. It does not establish government ID verification.</p>
-            <p>A separate identity check will be required before joining or hosting. The methods below are proposals; no ID documents are collected here.</p>
+            <h2>Before accepting a request</h2>
+            <p>Confirm the traveller&apos;s identity before accepting. Review their profile and speak with them first.</p>
+            <p>Share Yarana does not verify identities or collect ID documents.</p>
+            <p className={styles.caution}><CircleAlert size={19} aria-hidden="true" />Google sign-in does not establish someone&apos;s identity or guarantee anyone&apos;s safety.</p>
           </div>
         </section>
-
-        <div className={styles.verification}>
-          <VerificationMethods requestedMethod={method} />
-          <aside className={styles.why} aria-labelledby="verification-why">
-            <h2 id="verification-why">Why verify?</h2>
-            <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-            <p className={styles.caution}><CircleAlert size={19} aria-hidden="true" />An identity check can help confirm who someone is. It cannot guarantee anyone’s safety.</p>
-          </aside>
-        </div>
 
         <section className={styles.privacy} aria-labelledby="verification-privacy">
           <div>
             <h2 id="verification-privacy">Your identity stays yours</h2>
-            <p>These are the privacy principles for a future verification service. This demo collects no identity information.</p>
+            <p>Get to know each other while keeping sensitive details private.</p>
             <ul>{privacy.map((principle) => <li key={principle}>{principle}</li>)}</ul>
           </div>
           <div className={styles.family}>

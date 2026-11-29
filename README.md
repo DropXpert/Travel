@@ -8,6 +8,10 @@ The Community page also previews photo posts; accepted travellers can leave trip
 
 Use the [five-minute tester guide](docs/DEMO_TESTING_GUIDE.md) for usability sessions. The [design blueprint](docs/DESIGN_BLUEPRINT.md), [connected demo report](docs/CONNECTED_DEMO_REPORT.md) and [frontend audit](docs/FRONTEND_AUDIT_REPORT.md) describe the existing app.
 
+## Google-only account entry
+
+The frontend offers only Continue with Google. Phone-number entry, OTP animations and KYC methods have been removed. Google currently opens an explanatory walkthrough; it does not create an account or authenticate. Hosts see a reminder to confirm a traveller's identity before accepting a request. Existing local drafts, bookmarks, trips and social contributions are preserved. Backend work is not included in this frontend update.
+
 ## Run locally
 
 Use a Node.js version covered by `package.json`, such as Node.js 22.13 or later in the 22.x line. The project uses npm and the checked-in lockfile. It requires no app environment variables.

@@ -4,7 +4,7 @@
   padding-block: var(--space-section);
 }
 
-.intro, .verification, .privacy { display: grid; gap: 1.1rem; }
+.intro, .privacy { display: grid; gap: 1.1rem; }
 .intro { align-items: center; }
 .eyebrow {
   margin-block-end: .35rem;
@@ -30,7 +30,7 @@
   background: #16463f;
   color: white;
 }
-.shield, .methodIcon {
+.shield {
   display: grid;
   place-items: center;
   flex: none;
@@ -42,7 +42,7 @@
   border: 1px solid #9fc5ba;
   background: #ffffff15;
 }
-:is(.methods, .why, .privacy, .safety) h2 {
+:is(.privacy, .safety) h2 {
   font: 800 var(--text-section)/1.2 var(--font-display);
   letter-spacing: -.04em;
   text-wrap: balance;
@@ -50,62 +50,12 @@
 .policy h2 { margin-block-end: .25rem; font: 800 var(--text-card-title)/1.25 var(--font-display); letter-spacing: -.025em; }
 .policy p { color: #e2f1ec; }
 
-.methods { min-width: 0; }
-.methods > p:not(.unavailable) { max-width: 54ch; margin-block: .45rem .85rem; color: var(--color-ink-muted); }
-.methodList {
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-.methodList li + li { border-block-start: 1px solid var(--color-divider); }
-.methodList a {
-  display: flex;
-  align-items: center;
-  min-height: var(--spacing-touch);
-  gap: .72rem;
-  padding: .64rem .78rem;
-}
-.methodList li:first-child a { border-radius: var(--radius-card) var(--radius-card) 0 0; }
-.methodList li:last-child a { border-radius: 0 0 var(--radius-card) var(--radius-card); }
-.methodList a:focus-visible { outline-offset: -3px; }
-.methodIcon { width: 2.65rem; height: 2.65rem; background: var(--color-teal-soft); color: var(--color-teal-dark); }
-.methodLabel { display: grid; gap: .1rem; min-width: 0; }
-.methodLabel strong { font-weight: 720; line-height: 1.3; }
-.methodLabel small { color: var(--color-ink-muted); font-size: var(--text-label); }
-
-.methodTitle {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  margin-block: .2rem .65rem;
-}
-.methodTitle h2 { overflow-wrap: anywhere; }
-.unavailable {
-  padding: .65rem .8rem;
-  border-radius: var(--radius-control);
-  background: var(--color-teal-soft);
-  color: var(--color-teal-dark);
-  font-weight: 700;
-}
-.previewDetails { display: grid; gap: .66rem; margin-block: .9rem; }
-.previewDetails > div { padding-block-end: .65rem; border-block-end: 1px solid var(--color-divider); }
-.previewDetails dt { font-weight: 720; }
-.previewDetails dd { margin-block-start: .2rem; color: var(--color-ink-muted); }
-.previewActions { display: flex; flex-wrap: wrap; gap: .5rem; }
-
-.why, .privacy {
+.privacy {
   padding: clamp(.95rem, 3vw, 1.65rem);
   border-radius: var(--radius-card);
 }
-.why { align-self: start; background: var(--color-surface-soft); }
-.why ul, .privacy ul {
-  display: grid;
-  gap: .46rem;
-  margin-block: .65rem .85rem;
-  padding-inline-start: 1.2rem;
-  list-style-type: disc;
-}
-.why li::marker, .privacy li::marker { color: var(--color-teal-dark); }
+.privacy ul { display: grid; gap: .46rem; margin-block: .65rem 0; padding-inline-start: 1.2rem; list-style-type: disc; }
+.privacy li::marker { color: var(--color-teal-dark); }
 .caution {
   display: flex;
   align-items: flex-start;
@@ -143,14 +93,13 @@
 .safety p { color: var(--color-ink-muted); }
 
 @media (width >= 640px) {
-  .methodList a { min-height: 4.1rem; padding-inline: .9rem; }
   .safety > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
 }
 
 @media (width >= 768px) {
   .intro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.1rem, 4vw, 3rem); }
   .intro h1 { text-wrap: initial; }
-  .verification, .privacy { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.1rem, 3vw, 2.2rem); }
+  .privacy { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.1rem, 3vw, 2.2rem); }
   .family { padding: .3rem 0 .3rem 1.1rem; border-block-start: 0; border-inline-start: 1px solid var(--color-divider); }
 }
 
@@ -161,13 +110,9 @@
   .safety > ul { column-gap: 2.15rem; }
 }
 
-@media (hover: hover) {
-  .methodList a:hover { background: var(--color-teal-soft); }
-}
 
 .requirements { display: grid; gap: 1rem; }
 .requirements > div { padding: 1rem; border: 1px solid var(--color-divider); border-radius: var(--radius-card); background: var(--color-surface); }
 .requirements h2 { font: 800 var(--text-card-title)/1.3 var(--font-display); }
 .requirements h2 span { display: block; margin-top: .25rem; font: 650 var(--text-label)/1.5 var(--font-sans); color: var(--color-teal-dark); }
 .requirements p { margin-top: .5rem; color: var(--color-ink-muted); }
-@media (width >= 768px) { .requirements { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

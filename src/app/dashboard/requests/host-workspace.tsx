@@ -184,7 +184,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
           <section className={styles.safety} aria-labelledby="host-safety-title">
             <h2 id="host-safety-title"><Shield size={22} aria-hidden="true" />Before you head out</h2>
             <ul>{safetyTips.map((tip) => <li key={tip}>{tip}</li>)}</ul>
-            <p>Identity verification is a proposed future requirement for hosting.</p>
+            <p>Before accepting a request, confirm the traveller&apos;s identity. Review their profile and speak with them first. Share Yarana does not verify identities.</p>
             <Link href="/verification#verification-safety" className={styles.textLink}>Travel safety guidance</Link>
           </section>
         </div>
@@ -221,6 +221,7 @@ function HostInbox({ listing, requests, account }: { listing: TripListing; reque
             <p>{decision.status === "accepted"
               ? "Accepting confirms " + (deciding.partySize === 1 ? "1 spot" : deciding.partySize + " spots") + " for this trip."
               : "Declining keeps the same number of spots open for this trip."}</p>
+            {decision.status === "accepted" && <p className={site.previewNote}>Before accepting, confirm the traveller&apos;s identity. Review their profile and speak with them first. Share Yarana does not verify identities.</p>}
             <div className={site.dialogActions}>
               <form method="dialog"><button type="submit" className={site.buttonOutline}>Cancel</button></form>
               <button type="button" className={decision.status === "accepted" ? site.buttonPrimary : styles.declineConfirm} onClick={confirmDecision}>

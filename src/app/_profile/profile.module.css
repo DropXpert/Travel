@@ -154,8 +154,6 @@
 .trust dl div { display: flex; align-items: center; justify-content: space-between; gap: .2rem .5rem; flex-wrap: wrap; }
 .trust dt { display: flex; align-items: center; gap: .35rem; color: var(--color-ink); font-size: var(--text-label); font-weight: 650; }
 .trust dd { color: var(--color-ink-muted); font-size: var(--text-meta); }
-.verificationStatus { display: flex; align-items: flex-start; gap: .4rem; font-size: var(--text-label); font-weight: 650; }
-.verificationStatus svg { margin-top: .16rem; }
 .trust details { border-block: 1px solid var(--color-divider); }
 .trust summary, .appearance summary {
   min-height: var(--spacing-touch);

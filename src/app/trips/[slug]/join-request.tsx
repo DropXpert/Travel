@@ -57,9 +57,9 @@ export function JoinRequestDialog({ tripId, title, hostName, account, spots, das
           <div className={site.verificationNotice + " " + styles.verificationNotice}>
             <Shield size={17} aria-hidden="true" />
             <div>
-              <p>Real trips will require phone verification by SMS and a separate government ID check. This local demo stays open.</p>
+              <p>Get to know the host and agree on the plan before travelling together.</p>
               <Link href="/verification" target="_blank" rel="noopener noreferrer" className={site.verificationLink}>
-                Learn about verification<span className="sr-only"> (opens in a new tab)</span>
+                Travel safety guidance<span className="sr-only"> (opens in a new tab)</span>
               </Link>
             </div>
           </div>

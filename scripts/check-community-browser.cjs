@@ -226,6 +226,7 @@ async function main() {
     await switchDemo("traveller-meera");
     await visit("/dashboard/requests");
     await page.getByRole("button", { name: "Accept request from Kavya & Dev", exact: true }).click();
+    await page.locator("#host-decision").getByText("Before accepting, confirm the traveller's identity. Review their profile and speak with them first. Share Yarana does not verify identities.", { exact: true }).waitFor();
     await page.locator("dialog[open]").waitFor();
     await page.locator("dialog[open]").getByRole("button", { name: "Confirm acceptance", exact: true }).click();
     await assertFits("host decision");

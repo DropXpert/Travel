@@ -198,9 +198,9 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
             <div className={site.verificationNotice}>
               <Shield size={18} aria-hidden="true" />
               <div>
-                <p>Real hosting will require phone verification by SMS and a separate government ID check. This local demo stays open.</p>
+                <p>Before accepting a request, confirm the traveller&apos;s identity. Review their profile and speak with them first.</p>
                 <Link href="/verification" target="_blank" rel="noopener noreferrer" className={site.verificationLink}>
-                  Learn about verification<span className="sr-only"> (opens in a new tab)</span>
+                  Travel safety guidance<span className="sr-only"> (opens in a new tab)</span>
                 </Link>
               </div>
             </div>
@@ -362,7 +362,7 @@ function Editor({ covers, published, account, ready }: { covers: readonly DraftC
 
       <Dialog id="listing-preview" title="Listing preview" dialogRef={preview} onClose={() => { setShowPreview(false); setPublishError(""); }}>
         <p>{published ? "Editing as " : "Publishing as "}{demoProfileFor(account).displayName}. Use fictional details only. The listing stays in this browser.</p>
-        <p className={site.previewNote}>For real trips, phone verification by SMS and a separate government ID check will be required.</p>
+        <p className={site.previewNote}>Share Yarana does not verify identities. Get to know travellers before accepting their requests.</p>
         {showPreview && <DraftPreview draft={draft} cover={cover} />}
         {publishError && <p role="alert" className={styles.fieldError}>{publishError}</p>}
         <div className={site.dialogActions}>
