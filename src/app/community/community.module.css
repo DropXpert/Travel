@@ -1,4 +1,4 @@
-html:has(.masthead) { scrollbar-gutter: stable; }
+html:has(.masthead) { scrollbar-gutter: auto; }
 
 .masthead {
   padding-block: var(--space-section) .7rem;
@@ -341,3 +341,79 @@ html:has(.masthead) { scrollbar-gutter: stable; }
   .card:hover .previewButton, .relatedTrips a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .categories button:hover:not([aria-pressed="true"]) { background: var(--color-teal-soft); }
 }
+
+/* ---------- Communities header: clean cream masthead ---------- */
+.masthead { padding-block: clamp(1.75rem, 4.5vw, 3.25rem) clamp(1rem, 2vw, 1.5rem); background: none; border-bottom: 0; }
+.intro { gap: 1.4rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; color: #a67b32; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow::before { width: 1.6rem; height: 1.5px; background: #d99a2b; content: ""; }
+.intro h1 { max-width: 16ch; margin-block: .6rem .7rem; color: #163d29; font: 700 clamp(2.2rem, 1.5rem + 3vw, 3.6rem)/1.05 var(--font-display); letter-spacing: -.04em; }
+.subtitle { max-width: 46ch; color: #4a5a4c; font-size: clamp(1rem, .95rem + .3vw, 1.12rem); line-height: 1.55; }
+.intro a[href="#traveller-photos"] {
+  display: inline-flex; margin-top: .9rem; padding-inline: 0; color: #163d29; font-weight: 700;
+  text-decoration: underline; text-decoration-color: #d99a2b; text-decoration-thickness: 2px; text-underline-offset: .35em;
+}
+.intro a[href="#traveller-photos"]:hover { background: none; color: #2f6b4a; }
+.controls { gap: .65rem; }
+.searchField, .cityField {
+  min-height: 3.4rem; border: 1px solid #e3d2b4; border-radius: 999px; background: #fffaf0; color: #2f6b4a;
+  box-shadow: 0 1px 0 #fff inset, 0 14px 30px -22px #3b2a1480; transition: border-color .25s, box-shadow .25s;
+}
+.searchField { padding-inline: 1.1rem .5rem; gap: .7rem; }
+.searchField input { min-height: 3.3rem; }
+.cityField select { min-height: 3.3rem; border-radius: 999px; padding-inline: 2.7rem 2.4rem; font-weight: 600; color: #163d29; }
+.cityField svg:first-child { inset-inline: 1.1rem auto; }
+.cityField svg:last-child { inset-inline-end: 1.1rem; }
+.searchField:focus-within, .cityField:focus-within { border-color: #163d29; box-shadow: 0 0 0 3px #163d2922, 0 14px 30px -22px #3b2a1480; }
+.categories { margin-block-start: 1.2rem; gap: .55rem; }
+.categories button { border-color: #e3d2b4; background: #fffaf0; color: #193d2b; font-weight: 600; transition: background .25s, border-color .25s, color .25s; }
+.categories button svg { color: #2f6b4a; }
+.categories button[aria-pressed="true"] { border-color: #163d29; background: #163d29; color: #fbf6ec; }
+.categories button[aria-pressed="true"] svg { color: #e9c27a; }
+@media (hover: hover) { .categories button:not([aria-pressed="true"]):hover { border-color: #c9b48f; background: #f6ecd9; } }
+@media (width >= 900px) { .controls { grid-template-columns: minmax(0, 1fr) 13rem; } }
+
+/* ---------- Community cards: cream postcard (matches trip cards) ---------- */
+.card {
+  padding: .45rem; border: 1px solid #ecdfc6; border-radius: 1.4rem; background: #fffaf0;
+  box-shadow: 0 1px 2px #3b2a140d, 0 22px 40px -28px #3b2a1466; transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+}
+.cardPhoto { border-radius: 1rem; overflow: hidden; }
+.cardPhoto img { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.cardBody { padding: 1rem .7rem .55rem; }
+.cardCategory { color: #a67b32; font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cardBody h3 {
+  display: inline-block; margin-block: .35rem .5rem; padding-bottom: .65rem; color: #163d29;
+  font: 700 clamp(1.3rem, 1.1rem + .6vw, 1.5rem)/1.15 var(--font-display); letter-spacing: -.03em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C35 1 85 1 118 5' fill='none' stroke='%23d99a2b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 7rem .45rem no-repeat;
+}
+.location, .cardGroups, .cardFooter span { gap: .6rem; color: #4a5a4c; font-size: .92rem; }
+.location svg, .cardGroups svg, .cardFooter svg { color: #2f6b4a; }
+.cardDescription { color: #3f4d41; line-height: 1.55; }
+.activities li { padding: .25rem .7rem; border: 1px solid #e3d2b4; border-radius: 999px; background: #fbf3e2; color: #193d2b; font-size: .82rem; }
+.cardFooter { padding-block-start: .9rem; border-block-start-color: #eadcc2; }
+.cardFooter > span { color: #163d29; font-weight: 600; }
+.detailsLink { color: #163d29; font-weight: 700; text-decoration-color: #d99a2b; text-decoration-thickness: 2px; }
+.previewButton {
+  padding: .55rem 1.1rem; border-radius: 999px; background: #1f4a35; color: #fbf6ec;
+  font: 700 .9rem/1 var(--font-display); box-shadow: 0 8px 16px -10px #163d29aa; transition: background .3s;
+}
+@media (width >= 1024px) {
+  .card[data-lead] { background: #fffaf0; }
+  .card[data-lead] .cardPhoto { border-radius: 1rem; }
+  .card[data-lead] .activities li { background: #fbf3e2; }
+  .card[data-lead] .previewButton { background: #1f4a35; }
+  .card[data-lead] h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-3px); border-color: #ecdfc6; box-shadow: 0 1px 2px #3b2a140d, 0 30px 50px -30px #3b2a1480; }
+  .card:hover .cardPhoto img { transform: scale(1.04); }
+  .card:hover .previewButton { text-decoration: none; }
+  .previewButton:hover { background: #163d29; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .cardPhoto img { transition: none; } .card:hover { transform: none; } }
+.detailsLink { text-decoration: none; }
+.detailsLink:hover { text-decoration: underline; text-decoration-color: #d99a2b; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.cityField > svg:last-child, .formSelect > svg { display: none; }
+.cityField select { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
+.cityField select:focus-visible { box-shadow: none !important; }

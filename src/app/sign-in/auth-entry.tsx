@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -27,9 +28,16 @@ export function AuthEntry({ mode, returnTo }: { mode: AuthMode; returnTo: string
 
   return (
     <section className={styles.panel} aria-labelledby="auth-title">
+      <div className={styles.panelArt} aria-hidden="true">
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none">
+          <path className={styles.panelHills} d="M0 90 L0 62 L50 40 L80 52 L130 22 L175 50 L215 30 L250 48 L300 18 L345 46 L400 34 L400 90 Z" />
+          <path className={styles.panelHillsFront} d="M0 90 L0 74 L60 58 L110 70 L170 50 L230 68 L290 54 L350 70 L400 60 L400 90 Z" />
+        </svg>
+        <Image className={styles.panelLogo} src="/share-yarana-icon.png" width={64} height={64} alt="" unoptimized />
+      </div>
       <nav className={styles.switcher} aria-label="Account entry">
-        <Link href={authHref("login", returnTo)} aria-current={mode === "login" ? "page" : undefined}>Sign In</Link>
-        <Link href={authHref("signup", returnTo)} aria-current={mode === "signup" ? "page" : undefined}>Sign Up</Link>
+        <Link href={authHref("login", returnTo)} aria-current={mode === "login" ? "page" : undefined}><UserRound size={18} aria-hidden="true" />Sign In</Link>
+        <Link href={authHref("signup", returnTo)} aria-current={mode === "signup" ? "page" : undefined}><Plus size={18} aria-hidden="true" />Sign Up</Link>
       </nav>
       {explanation ? (
         <div className={styles.confirmation}>

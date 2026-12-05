@@ -173,10 +173,10 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 1rem;
-  background: #402b24;
-  color: #ffba9e;
+  background: #f6e2bd;
+  color: #8a4f12;
 }
-.savedEmpty { background: #16463f; color: white; }
+.savedEmpty { background: #163d29; color: white; }
 .savedEmptyBody { order: 1; }
 .savedEmptyBody p { max-width: 44ch; color: #e0f0e9; }
 .savedIcon { width: 2.65rem; height: 2.65rem; border-radius: .75rem; color: var(--color-accent); background: var(--color-teal-soft); }
@@ -209,3 +209,48 @@
   .tabs button:not([aria-selected="true"]):hover { background: var(--color-surface-soft); }
   .discardConfirm:hover { background: #8b241d; }
 }
+
+/* ---------- My trips: cream journal look ---------- */
+.masthead { padding-block: clamp(1.75rem, 4.5vw, 3.25rem) 1.25rem; background: none; border-block-end: 0; }
+.eyebrow { gap: .55rem; color: #a67b32; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow svg { color: #d99a2b; }
+.intro h1 { margin-block: .6rem .6rem; color: #163d29; font: 700 clamp(2.2rem, 1.5rem + 3vw, 3.6rem)/1.05 var(--font-display); letter-spacing: -.04em; }
+.intro > div > p:last-child { color: #4a5a4c; font-size: clamp(1rem, .95rem + .3vw, 1.12rem); }
+.intro > a { border-radius: 999px; padding-inline: 1.3rem; box-shadow: 0 10px 20px -12px #163d29aa; }
+
+.tabBar { border-block-end: 0; background: none; }
+.tabs {
+  width: fit-content; max-width: 100%; gap: .3rem; padding: .35rem; margin-inline: 0;
+  border: 1px solid #e3d2b4; border-radius: 999px; background: #fffaf0; box-shadow: 0 12px 26px -22px #3b2a1480;
+}
+.tabs button { min-height: 2.7rem; padding: .5rem 1.1rem; border: 0; border-radius: 999px; color: #4a5a4c; font-size: .92rem; font-weight: 600; transition: background .25s, color .25s; }
+.tabs button svg { color: #2f6b4a; }
+.tabs button[aria-selected="true"] { background: #163d29; color: #fbf6ec; box-shadow: 0 6px 14px -8px #163d29aa; }
+.tabs button[aria-selected="true"] svg { color: #e9c27a; }
+
+.panels { padding-block: 1.75rem 2.5rem; }
+.sectionHeader h2, .savedHeading h2 { color: #163d29; font: 700 clamp(1.4rem, 1.2rem + .8vw, 1.8rem)/1.15 var(--font-display); letter-spacing: -.03em; }
+.textAction { color: #163d29; text-decoration-color: #d99a2b; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+.draftCard, .planEmpty, .savedEmpty {
+  padding: .45rem; gap: .45rem; border: 1px solid #ecdfc6; border-radius: 1.4rem; background: #fffaf0;
+  box-shadow: 0 1px 2px #3b2a140d, 0 22px 40px -28px #3b2a1466;
+}
+.planPhoto, .savedEmptyPhoto { border-radius: 1rem !important; }
+.draftTag { background: #fffaf0f2; color: #163d29; box-shadow: 0 4px 12px -6px #3b2a1466; }
+.draftBody, .savedEmptyBody { padding: clamp(1rem, 3vw, 2rem); }
+.draftBody h3, .savedEmpty h3 {
+  display: inline-block; padding-bottom: .7rem; color: #163d29; font: 700 clamp(1.4rem, 1.15rem + 1vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -.03em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C35 1 85 1 118 5' fill='none' stroke='%23d99a2b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 8rem .45rem no-repeat;
+}
+.draftBody > p, .savedEmptyBody p { color: #4a5a4c; line-height: 1.55; }
+.facts svg { color: #2f6b4a; }
+.draftActions a, .planEmpty a, .savedEmpty a { border-radius: 999px; padding-inline: 1.25rem; }
+.savedEmpty { color: #163d29; }
+.savedEmpty a:focus-visible { outline-color: #163d29; }
+.savedIcon { background: #f6e2bd; color: #8a4f12; border-radius: 999px; }
+
+@media (hover: hover) {
+  .tabs button:not([aria-selected="true"]):hover { background: #f6ecd9; color: #163d29; }
+}
+.tabBar > .tabs { margin-inline: max(var(--gutter), calc((100% - 75rem) / 2)) 0; max-width: min(calc(100% - 2 * var(--gutter)), 75rem); }
