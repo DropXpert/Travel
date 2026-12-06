@@ -1132,3 +1132,16 @@ html:has(.landing dialog[open]) { overflow: hidden; }
 .finalCall h2 { font-family: "Satoshi", var(--font-body), sans-serif; font-weight: 900; letter-spacing: -.035em; }
 .finalCall .actions a { font-family: "Satoshi", var(--font-body), sans-serif; font-weight: 700; letter-spacing: .005em; }
 .finalCall { padding-top: clamp(6.5rem, 11vw, 10rem); }
+
+/* ---------- Mobile: clearer hero, readable footer ---------- */
+@media (width < 720px) {
+  .heroImage { animation: none; }
+  .hero::before { background: linear-gradient(180deg, #faf3e3f5 0%, #faf3e3e0 38%, #faf3e366 58%, transparent 72%); }
+  .landing { --foot-h: 8.5rem; }
+  .footer { background: linear-gradient(180deg, #163d29e6, #10301f); padding-block: 1.4rem 1.2rem; }
+  .footer :global(.brand) { font-family: var(--font-display), sans-serif; }
+  .footer :global(.brand) span { color: #fbf6ec; text-shadow: none; }
+  .footer :global(.brand) span span { color: #e2a23b; }
+  .footer nav { justify-content: center; gap: .5rem 1.75rem; }
+  .footer nav a, .footer nav button { font-size: .92rem; }
+}

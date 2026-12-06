@@ -73,7 +73,7 @@ export default function LandingPage() {
         <main id="landing-main" tabIndex={-1}>
           <section className={styles.hero} aria-labelledby="hero-title">
             <HeroParallax className={styles.heroScene}>
-              <Image className={styles.heroImage} src="/hero-img-1.webp" alt="" fill preload sizes="100vw" />
+              <Image className={styles.heroImage} src="/hero-img-1.webp" alt="" fill preload sizes="(max-width: 900px) 220vw, 100vw" />
             </HeroParallax>
             <div className={styles.heroGrid}>
               <div className={styles.heroInner}>

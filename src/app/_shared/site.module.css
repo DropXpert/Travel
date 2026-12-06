@@ -605,3 +605,21 @@ a.tripTitle { display: inline-block; }
   .tripCard:hover .tripTitle { color: #2f6b4a; }
 }
 @media (prefers-reduced-motion: reduce) { .tripCard, .tripPhoto img { transition: none; } .tripCard:hover { transform: none; } }
+
+/* ---------- Mobile bottom nav: cream dock ---------- */
+.bottomNav {
+  padding-top: .45rem; border-top: 1px solid #e3d2b4; background: #fffaf0f2;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 -10px 26px -20px #3b2a1466;
+}
+.bottomNav > :is(a, button) {
+  gap: .22rem; color: #5a6b5d; font: 700 .7rem/1.1 var(--font-display); letter-spacing: -.005em;
+  white-space: nowrap; overflow-wrap: normal; text-overflow: ellipsis; overflow: hidden;
+}
+.bottomNav > :is(a, button) > span { min-width: 2.6rem; min-height: 1.9rem; border-radius: 999px; transition: background .25s, color .25s; }
+.bottomNav:not(:has(a:is([aria-current="page"], [data-section-active]))) > a:first-child,
+.bottomNav > a:is([aria-current="page"], [data-section-active]) { color: #163d29; }
+.bottomNav:not(:has(a:is([aria-current="page"], [data-section-active]))) > a:first-child > span,
+.bottomNav > a:is([aria-current="page"], [data-section-active]) > span { background: #f1e6d2; color: #163d29; }
+.bottomNav > .bottomCreate { color: #163d29; }
+.bottomNav > .bottomCreate > span { background: #163d29; color: #fbf6ec; box-shadow: 0 6px 14px -8px #163d29aa; }
+@media (prefers-reduced-motion: reduce) { .bottomNav > :is(a, button) > span { transition: none; } }
