@@ -47,3 +47,55 @@
   .join:hover, .save:hover { background: var(--color-teal-soft); color: var(--color-ink); }
   .cardBody h3 a:hover { text-decoration: underline; }
 }
+
+/* ---------- Trip card: cream postcard ---------- */
+.feed { gap: 1.4rem; }
+.feedCard {
+  padding: 0 .45rem .45rem; border: 1px solid #ecdfc6; border-radius: 1.4rem; background: #fffaf0;
+  box-shadow: 0 1px 2px #3b2a140d, 0 22px 40px -28px #3b2a1466; transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+}
+.host { gap: .8rem; padding: 1rem .7rem .8rem; }
+.host :global(*) { min-width: 0; }
+.host > span { width: 2.9rem; height: 2.9rem; background: #e9e8cf; color: #163d29; font: 700 1rem/1 var(--font-display); }
+.host strong { color: #163d29; font: 700 1.1rem/1.2 var(--font-display); letter-spacing: -.01em; }
+.host small { margin-top: .2rem; font-size: .85rem; }
+.save { color: #163d29; }
+.save[aria-pressed="true"] { background: #f1e6d2; color: #163d29; }
+.feedPhoto { border-radius: 1rem; aspect-ratio: 16 / 10.5; }
+.feedPhoto img { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.feedPhoto > span {
+  left: .8rem; bottom: .8rem; gap: .35rem; padding: .35rem .75rem; border-radius: 999px;
+  background: #fffaf0f2; color: #163d29; font-size: .82rem; font-weight: 500; box-shadow: 0 4px 12px -6px #3b2a1466;
+}
+.cardBody { padding: 1.1rem .75rem .5rem; }
+.cardBody h3 { position: relative; margin-bottom: 1rem; padding-bottom: .55rem; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.6rem); line-height: 1.15; letter-spacing: -.03em; color: #163d29; }
+.cardBody h3 a { min-height: 0; }
+.cardBody h3::after {
+  position: absolute; left: 0; bottom: 0; width: 7.5rem; height: .45rem; content: "";
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C35 1 85 1 118 5' fill='none' stroke='%23d99a2b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.facts, .welcome { gap: .7rem; margin-bottom: .6rem; color: #4a5a4c; font-size: .95rem; }
+.facts svg, .welcome svg { width: 1.15rem; height: 1.15rem; margin-top: .05rem; color: #2f6b4a; }
+.welcome { margin-block: 0 1rem; }
+.cardBottom { padding-top: .9rem; border-top-color: #eadcc2; }
+.spots { display: inline-flex; align-items: center; gap: .55rem; color: #163d29; font: 700 1.05rem/1 var(--font-display); }
+.spots::before {
+  width: 1.2rem; height: 1.2rem; content: "";
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d99a2b' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 15 L8 16 M5 8 L9 12 M12 3 L13 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.join {
+  gap: .5rem; padding: .6rem 1.15rem; border-radius: 999px; background: #1f4a35; color: #fbf6ec;
+  font: 700 .95rem/1 var(--font-display); box-shadow: 0 8px 16px -10px #163d29aa; transition: background .3s, transform .3s;
+}
+.join svg { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .feedCard:hover { transform: translateY(-3px); box-shadow: 0 1px 2px #3b2a140d, 0 30px 50px -30px #3b2a1480; }
+  .feedCard:hover .feedPhoto img { transform: scale(1.04); }
+  .join:hover { background: #163d29; color: #fbf6ec; }
+  .join:hover svg { transform: translateX(3px); }
+  .save:hover { background: #f1e6d2; color: #163d29; }
+  .cardBody h3 a:hover { text-decoration: none; color: #2f6b4a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedCard, .feedPhoto img, .join, .join svg { transition: none; }
+}

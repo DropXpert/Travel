@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { brandName, productionUrl } from "@/brand";
@@ -11,6 +12,9 @@ const nunito = localFont({
   weight: "800",
   display: "swap",
 });
+
+// Body text across the app; headings use Satoshi (loaded below from Fontshare).
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-app-body", display: "swap", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(productionUrl),
@@ -29,7 +33,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={nunito.variable}>
+    <html lang="en-IN" className={`${nunito.variable} ${dmSans.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" />
+      </head>
       <body>{children}</body>
     </html>
   );

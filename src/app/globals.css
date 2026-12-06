@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-canvas: #090e0e;
-  --color-surface: #111919;
-  --color-surface-soft: #162322;
-  --color-ink: #f3f7f5;
-  --color-ink-muted: #b2c1be;
-  --color-teal: #37b9a8;
-  --color-accent: #82e2d3;
-  --color-teal-soft: #173731;
-  --color-coral: #ff9878;
-  --color-on-accent: #09201c;
-  --color-divider: #2b3a38;
-  --color-control-border: #647975;
-  --color-danger: #ffaba0;
-  --color-danger-fill: #9c342b;
+  --color-canvas: #faeedf;
+  --color-surface: #fffaf0;
+  --color-surface-soft: #f3ead6;
+  --color-ink: #193d2b;
+  --color-ink-muted: #5a6b5d;
+  --color-teal: #2f6b4a;
+  --color-accent: #163d29;
+  --color-teal-soft: #ece6d0;
+  --color-coral: #c77c28;
+  --color-on-accent: #fbf6ec;
+  --color-divider: #e3d2b4;
+  --color-control-border: #c9b48f;
+  --color-danger: #a8321f;
+  --color-danger-fill: #a8321f;
 
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: var(--font-nunito), var(--font-sans);
+  --font-sans: var(--font-app-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Satoshi", var(--font-sans);
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.25rem;
   --text-label: 0.8125rem;
@@ -48,7 +48,8 @@
 
 @layer base {
   body {
-    color-scheme: dark;
+    font-family: var(--font-sans);
+    color-scheme: light;
     min-block-size: 100dvh;
     background-color: var(--color-canvas);
     color: var(--color-ink);
@@ -58,7 +59,8 @@
 
   :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -.025em;
   }
 
   :is(input, select, textarea) {
@@ -70,3 +72,57 @@
     outline-offset: 3px;
   }
 }
+
+/* ---------- Dropdowns: one polished style across the app ---------- */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--spacing-touch);
+  border: 1px solid var(--color-divider);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 500;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6b4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1rem center !important;
+  background-size: 1rem !important;
+  padding-right: 2.75rem !important;
+  border-radius: .85rem !important;
+  box-shadow: 0 1px 0 #ffffffb3 inset, 0 8px 18px -16px #3b2a1466;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+select:hover:not(:disabled) { border-color: var(--color-control-border); background-color: #fffdf7; }
+select:focus-visible { outline: none; border-color: var(--color-accent) !important; box-shadow: 0 0 0 3px #163d2922; }
+select:disabled { opacity: .6; cursor: not-allowed; }
+select:invalid, select option[value=""] { color: var(--color-ink-muted); }
+select option { background: #fffaf0; color: var(--color-ink); }
+
+/* Hide the page scrollbar everywhere; scrolling still works (wheel, touch, keyboard). */
+html { scrollbar-width: none; scrollbar-gutter: auto !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; }
+
+/* Customisable dropdown list (Chromium 135+); other browsers keep the native list. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; }
+  select::picker-icon { display: none; }
+  ::picker(select) {
+    margin-block: .4rem; padding: .35rem; min-width: anchor-size(width);
+    border: 1px solid #e3d2b4; border-radius: 1rem; background: #fffaf0;
+    box-shadow: 0 20px 40px -18px #3b2a1466, 0 2px 6px #3b2a1414;
+    opacity: 0; translate: 0 -4px;
+    transition: opacity .18s, translate .18s, overlay .18s allow-discrete, display .18s allow-discrete;
+  }
+  select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { select:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+  select option {
+    display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; border-radius: .7rem;
+    background: transparent; color: #193d2b; font-weight: 500; cursor: pointer;
+  }
+  select option::checkmark { order: 1; margin-inline-start: auto; color: #c77c28; content: "✓"; font-weight: 700; }
+  select option:hover, select option:focus-visible { background: #f3ead6; outline: none; }
+  select option:checked { background: #163d29; color: #fbf6ec; }
+  select option:checked::checkmark { color: #e9c27a; }
+}
+@media (prefers-reduced-motion: reduce) { ::picker(select) { transition: none; } }

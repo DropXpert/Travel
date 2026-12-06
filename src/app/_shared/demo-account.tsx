@@ -30,15 +30,25 @@ export function DemoAccount() {
       </div>
       <Dialog id="demo-account" title="Switch Traveller" dialogRef={dialog} onClose={() => setConfirming(false)}>
         {damaged && <p role="alert">Saved activity could not be loaded. Reset it to continue.</p>}
-        <label className={styles.demoField}>
-          Choose traveller
-          <select value={state.account} disabled={damaged || confirming} onChange={async (event) => {
-            const result = await updateDemo({ type: "switch", account: event.currentTarget.value });
-            setNotice(result.ok ? "Traveller switched." : result.error);
-          }}>
-            {demoAccounts.map(({ id, group, displayName }) => <option value={id} key={id}>{profileTypeLabels[group]} · {displayName}</option>)}
-          </select>
-        </label>
+        <fieldset className={styles.travellerPicker} disabled={damaged || confirming}>
+          <legend>Choose traveller</legend>
+          {demoAccounts.map(({ id, group, displayName }) => (
+            <label key={id} className={styles.travellerOption}>
+              <input type="radio" name="demo-traveller" value={id} checked={state.account === id} onChange={async (event) => {
+                const result = await updateDemo({ type: "switch", account: event.currentTarget.value });
+                setNotice(result.ok ? "Traveller switched." : result.error);
+              }} />
+              <span className={styles.avatar} data-group={group} aria-hidden="true">
+                {displayName.replace(/^The /, "").split(/[\s&]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+              </span>
+              <span className={styles.travellerText}>
+                <strong>{displayName}</strong>
+                <small>{profileTypeLabels[group]}</small>
+              </span>
+              <span className={styles.travellerCheck} aria-hidden="true" />
+            </label>
+          ))}
+        </fieldset>
         <p role="status">{notice}</p>
         {confirming ? (
           <>
