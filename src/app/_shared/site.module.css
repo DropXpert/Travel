@@ -623,3 +623,5 @@ a.tripTitle { display: inline-block; }
 .bottomNav > .bottomCreate { color: #163d29; }
 .bottomNav > .bottomCreate > span { background: #163d29; color: #fbf6ec; box-shadow: 0 6px 14px -8px #163d29aa; }
 @media (prefers-reduced-motion: reduce) { .bottomNav > :is(a, button) > span { transition: none; } }
+.creditsHeading { margin-block: 1.1rem .35rem; color: #163d29; font: 700 .8rem/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+.creditsHeading:first-of-type { margin-top: .2rem; }

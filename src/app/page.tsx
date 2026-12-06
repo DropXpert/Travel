@@ -1,4 +1,4 @@
-﻿import { ArrowDown, ArrowRight, Camera, Compass, Footprints, MapPin, ShieldCheck, UserRound, UsersRound } from "lucide-react";
+import { ArrowDown, ArrowRight, Camera, Compass, Footprints, MapPin, ShieldCheck, UserRound, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces, Kalam } from "next/font/google";
 import Image from "next/image";
@@ -14,6 +14,19 @@ import { siteOpenGraph } from "./_shared/public-metadata";
 import site from "./_shared/site.module.css";
 import styles from "./landing.module.css";
 
+// AI-generated photos used on the landing page only.
+const aiPhotoBySrc: Record<string, { src: string; alt?: string }> = {
+  [photos.coorg.src]: { src: "/ai/coorg.webp" },
+  [photos.vagamon.src]: { src: "/ai/vagamon.webp" },
+  [photos.harishchandragad.src]: { src: "/ai/harishchandragad.webp" },
+  [photos.rishikesh.src]: { src: "/ai/rishikesh.webp" },
+  [photos.udaipur.src]: { src: "/ai/udaipur.webp" },
+  [photos.nandiHills.src]: { src: "/ai/nandi-hills.webp" },
+  [photos.people.src]: { src: "/ai/people.webp", alt: "Friends laughing together on a hillside trail with backpacks" },
+  [photos.hero.src]: { src: "/ai/plan-together.webp", alt: "Friends planning a route over a paper map with chai" },
+};
+const ai = <T extends { src: string; alt: string }>(photo: T): T => ({ ...photo, ...aiPhotoBySrc[photo.src] });
+
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["SOFT", "opsz"] });
 const script = Kalam({ subsets: ["latin"], variable: "--font-script", display: "swap", weight: ["700"] });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap", weight: ["400", "600", "700"] });
@@ -25,13 +38,13 @@ const mapItems: MapDestination[] = [...destinations, ...tripListings.filter(({ t
   const found = all.find((d) => d.destination === trip.destination);
   if (found) { found.trips.push({ slug: trip.slug, title: trip.title }); return all; }
   const [place, region] = trip.destination.split(", ");
-  return [...all, { destination: trip.destination, place, region, photo, trips: [{ slug: trip.slug, title: trip.title }] }];
+  return [...all, { destination: trip.destination, place, region, photo: ai(photo), trips: [{ slug: trip.slug, title: trip.title }] }];
 }, []);
 
 const routeSteps = [
-  { title: "Pick a place", text: "Find hikes, road trips and weekends that fit your dates and your pace.", photo: photos.coorg, icon: Compass },
-  { title: "Meet your crew", text: "Read the host’s plan, introduce yourself and request to join.", photo: photos.people, icon: UsersRound },
-  { title: "Make the plan together", text: "Once you’re accepted, agree on the route and meeting point in your trip space. Have your own idea? Create a trip and host it.", photo: photos.hero, icon: MapPin },
+  { title: "Pick a place", text: "Find hikes, road trips and weekends that fit your dates and your pace.", photo: ai(photos.coorg), icon: Compass },
+  { title: "Meet your crew", text: "Read the host’s plan, introduce yourself and request to join.", photo: ai(photos.people), icon: UsersRound },
+  { title: "Make the plan together", text: "Once you’re accepted, agree on the route and meeting point in your trip space. Have your own idea? Create a trip and host it.", photo: ai(photos.hero), icon: MapPin },
 ];
 
 export const metadata: Metadata = {
@@ -86,9 +99,9 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className={styles.polaroids} aria-hidden="true">
-                <figure><Image src={photos.nandiHills.src} alt="" fill sizes="10rem" /></figure>
-                <figure><Image src={photos.vagamon.src} alt="" fill sizes="10rem" /></figure>
-                <figure><Image src={photos.people.src} alt="" fill sizes="10rem" /></figure>
+                <figure><Image src={ai(photos.nandiHills).src} alt="" fill sizes="10rem" /></figure>
+                <figure><Image src={ai(photos.vagamon).src} alt="" fill sizes="10rem" /></figure>
+                <figure><Image src={ai(photos.people).src} alt="" fill sizes="10rem" /></figure>
                 <svg className={styles.pinTrail} viewBox="0 0 200 90" fill="none">
                   <path d="M4 84 C20 70 30 56 48 60 S90 82 120 70 S160 62 174 52" />
                   <path className={styles.pin} d="M176 30 c-7 0-12 5-12 11 0 8 12 19 12 19 s12-11 12-19 c0-6-5-11-12-11z M176 37 a4 4 0 1 1 0 8 a4 4 0 1 1 0-8" />
@@ -107,7 +120,7 @@ export default function LandingPage() {
 
           <div className={styles.valley}>
             <section className={styles.company} aria-labelledby="audience-title">
-              <Image className={styles.companyBg} src="/good-company.webp" alt="" fill unoptimized />
+              <Image className={styles.companyBg} src="/ai/good-company-collage.webp" alt="" width={1180} height={766} unoptimized />
               <div className={styles.companyInner}>
                 <div className={styles.companyBody}>
                   <div className={styles.companyHead} data-reveal>
