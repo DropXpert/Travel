@@ -7,3 +7,6 @@
 *.tsbuildinfo
 *.log
 .env*
+
+# Full-size design source images (not served)
+/design-sources/

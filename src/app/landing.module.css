@@ -1145,3 +1145,37 @@ html:has(.landing dialog[open]) { overflow: hidden; }
   .footer nav { justify-content: center; gap: .5rem 1.75rem; }
   .footer nav a, .footer nav button { font-size: .92rem; }
 }
+
+/* AI scrapbook background: nudge the collage left so it clears the heading. */
+
+/* AI scrapbook: whole collage shown on plain paper, never cropped. */
+.company { background: #f8e6c9 url("/ai/paper.webp") center / cover; }
+.companyBg {
+  position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important;
+  aspect-ratio: 1180 / 766; object-fit: contain !important;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%);
+}
+@media (width >= 900px) {
+  .company { aspect-ratio: auto; min-height: 0; display: flex; align-items: center; padding-block: clamp(5rem, 7vw, 7rem) clamp(4rem, 6vw, 6rem); }
+  .companyBg { position: absolute !important; top: 50% !important; left: max(1rem, calc(50% - 44rem)) !important; z-index: 0; width: min(50%, 46rem) !important; translate: 0 -46%; }
+  .companyInner { padding: 0 !important; width: min(calc(100% - 2.5rem), 84rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); }
+  .companyBody { grid-column: 2; margin-left: 0; }
+}
+/* Soft hand-off between the scrapbook and How it works. */
+.companyBg {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.company::after { height: 30%; background: linear-gradient(180deg, transparent, #fbf1e1); z-index: 0; }
+.howBg { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); }
+.how { background: #fbf1e1; }
+.companyCards a::after { display: none !important; }
+/* Tighter, warmer hand-off (less pale band). */
+.company::after { height: 12%; background: linear-gradient(180deg, transparent, #f6e6cc); }
+.how { background: #f6e6cc; }
+.howBg { -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%); mask-image: linear-gradient(180deg, transparent, #000 5%); }
+@media (width >= 900px) { .company { padding-bottom: clamp(2rem, 3vw, 3rem); } }
+@media (width >= 900px) { .company { min-height: min(92vh, 52rem); padding-block: clamp(6rem, 9vw, 9rem) clamp(4rem, 6vw, 6rem); } .companyBg { width: min(52%, 50rem) !important; } }
